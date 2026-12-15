@@ -1,0 +1,14 @@
+modestOS 11 — version à installer (NFC + empreinte)
+
+1. Créez un dépôt GitHub (par exemple « modestos »), envoyez-y TOUS les fichiers de ce dossier.
+2. Dans le dépôt : Settings › Pages › Branch : main › Save.
+3. Ouvrez l'adresse https://VOTRE-PSEUDO.github.io/modestos/ dans Chrome sur le téléphone.
+4. Menu ⋮ › « Installer l'application » (ou Paramètres › Sécurité › Installer modestOS comme application).
+
+modestOS s'ouvre alors en plein écran comme une vraie application, et Chrome lui donne
+le NFC (Web NFC) et l'empreinte digitale (WebAuthn), ce qu'une WebView « HTML vers APK » ne fait pas.
+
+LIEN DU XSTORE
+Une fois ce dossier mis sur GitHub Pages, le Xstore est accessible à :
+  https://VOTRE-PSEUDO.github.io/VOTRE-DEPOT/xstore.html
+et chaque app a son propre lien : .../xstore.html#app-IDENTIFIANT
