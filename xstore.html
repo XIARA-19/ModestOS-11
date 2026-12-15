@@ -1193,10 +1193,10 @@ body.bootlocked #notch,body.bootlocked #gbar,body.bootlocked #gtop{display:none!
 .xgtg span.on{background:#5ef2c8;color:#00140f;transform:scale(1.08)}.xgtg i{font-style:normal;font-size:18px}
 #xgt .btn{width:min(88vw,420px);flex:none;height:50px}
 .xg2g .rl{flex:1;min-width:0}
-/* en-tête des pages toujours visible (retour) */
-.av>.avc>.ah{position:sticky;top:calc(env(safe-area-inset-top) + 34px);z-index:8;margin:0 -16px 6px;padding:4px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+/* en-tête des pages : transparent, verre seulement après défilement (plus de bande noire) */
+.av>.avc>.ah{position:sticky;top:calc(env(safe-area-inset-top) + 34px);z-index:8;margin:0 -16px 6px;padding:4px 16px;background:transparent;transition:background .25s,box-shadow .25s}
+.av.sc>.avc>.ah:has(.bk){background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border-radius:0 0 20px 20px}
 .av>.avc>.ah .bk{min-height:40px}
-body.glass .av>.avc>.ah{background:rgba(0,0,0,.2)}
 /* Xstore : comptes, validation, test */
 .xbadge{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:#ff3b30;color:#fff;font-size:11px;font-style:normal;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .tabs button{position:relative}
@@ -1275,6 +1275,39 @@ body.glass .av>.avc>.ah{background:rgba(0,0,0,.2)}
   .c3bot{width:170px;display:flex;flex-direction:column-reverse;justify-content:center;padding:10px}.c3row{flex-direction:column;gap:24px;padding:0}.c3modes{height:auto;-webkit-mask-image:none;mask-image:none}.c3mw{flex-direction:column;transform:none!important;width:auto}.c3zoom{flex-direction:column;margin:0 0 10px}}
 .xgate>*,.xqlist,.xq,.xadmh,.xacc{flex-shrink:0}.xgate .btn{height:52px;min-height:52px}.xgate .btn.ghost{height:44px;min-height:44px}
 .xqlist+.gf,.xqlist~.gf{margin-top:16px!important}
+/* ===== étape 12 : plein écran PC/tablette, dock automatique ===== */
+body.desk .appwin.max{border-radius:0;box-shadow:none}
+body.desk .appwin.max>.wbar{transform:translateY(-100%);opacity:0;transition:transform .25s var(--spring),opacity .2s;z-index:6}
+body.desk .appwin.max.wbshow>.wbar{transform:none;opacity:1}
+body.desk .appwin.max>.wc{top:0}
+body.dockauto #s-home>.dock{transition:transform .38s var(--spring),opacity .25s!important}
+body.dockauto:not(.dockpeek) #s-home>.dock{opacity:0!important;pointer-events:none!important;transform:translateX(-50%) translateY(calc(100% + 30px))!important}
+body.dockauto.dockpeek #s-home>.dock{opacity:1!important;pointer-events:auto!important;transform:translateX(-50%)!important;z-index:99960!important}
+body.desk #notch,body.desk.inapp #notch{visibility:visible!important;opacity:1!important}
+/* autorisations des applications */
+.xperm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xperm button{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:rgba(127,127,127,.1);color:var(--tx);transition:background .25s,box-shadow .25s}
+.xperm button span{grid-row:1/3;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(127,127,127,.16);transition:background .25s,color .25s}.xperm button span svg{width:18px;height:18px}
+.xperm b{font-size:13.5px;line-height:1.2}.xperm small{font-size:11px;color:var(--mut);line-height:1.25}
+.xperm button i{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;border:2px solid rgba(127,127,127,.45);transition:.25s}
+.xperm button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1.5px var(--acc)}.xperm button.on span{background:var(--acc);color:#fff}
+.xperm button.on i{border-color:var(--acc);background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/10px no-repeat}
+@media (max-width:360px){.xperm{grid-template-columns:1fr}}
+.xpl{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.xpl>div{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(127,127,127,.1)}
+.xpl span{grid-row:1/3;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:#fff}.xpl span svg{width:20px;height:20px}.xpl b{font-size:15px}.xpl small{font-size:12.5px;color:var(--mut)}
+.xbtn.xban2{background:rgba(255,59,48,.14);color:#ff3b30;margin-left:6px}.xbic{display:grid;place-items:center;background:rgba(255,59,48,.14);color:#ff3b30;border-radius:14px}.xbic svg{width:26px;height:26px}
+/* serveur modestOS */
+.srvh{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 0 18px}.srvh span{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:rgba(127,127,127,.18);color:var(--mut);margin-bottom:8px;transition:.3s}
+.srvh span svg{width:38px;height:38px}.srvh.on span{background:linear-gradient(140deg,#ff9f0a,#ff6a00);color:#fff;box-shadow:0 10px 30px rgba(255,140,0,.35)}.srvh b{font-size:19px}.srvh small{color:var(--mut);font-size:13px;word-break:break-all}
+.srvr{font:12px/1.45 ui-monospace,Menlo,monospace;background:rgba(127,127,127,.12);border-radius:16px;padding:12px 14px;overflow-x:auto;margin:0 0 10px;white-space:pre}
+.msg.ok{color:#34c759}
+/* X19os */
+textarea.rsin{min-height:70px;resize:vertical;font:inherit}
+.x19ul{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto;margin:6px 0 10px}
+.x19u{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);text-align:left}
+.x19u b{font-size:14.5px}.x19u small{grid-column:1;opacity:.65;font-size:12px}.x19u span{grid-column:1;font-size:11.5px;opacity:.55}.x19u em{grid-column:2;grid-row:1/4;align-self:center;font-style:normal;font-size:11.5px;opacity:.75;display:flex;align-items:center;gap:5px}
+.x19u em i.on{width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 8px #34c759}
+.xadmnew{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--acc)!important;height:50px;flex-shrink:0}.xadmnew svg{width:20px;height:20px;flex:none}
 
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx)}
 #app{position:fixed;inset:0;display:block!important}
@@ -1312,6 +1345,78 @@ OS.open=async id=>{if(IN_OS&&parent.openApp){try{parent.openApp(id);return}catch
 OS.xsShare=(blob,name)=>{if(IN_OS&&parent.__xsShareBlob){try{return parent.__xsShareBlob(blob,name)}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
 const loadScript=src=>new Promise((ok,ko)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
 const addNotif=n=>{notch(n.title+(n.text?' · '+n.text:''),'info')};const ago2=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:new Date(t).toLocaleDateString('fr-FR')};
+/* =====================================================================
+   modestOS 11 — Serveur modestOS (Firebase Realtime Database, sans SDK)
+   - RELAY : lecture / écriture / flux en direct / gros fichiers découpés
+   - RPeer : remplace PeerJS (P2P / WebRTC) par le serveur pour X-Sharing
+   Sans adresse Firebase configurée, modestOS garde l'ancien mode P2P.
+   ===================================================================== */
+const M11_FB_DEFAULT=''.indexOf('__')===0?'':'';
+const RELAY={};
+RELAY.url=()=>{let u=String((typeof S!=='undefined'&&S.fbUrl)||M11_FB_DEFAULT||'').trim().replace(/\/+$/,'');if(u&&!/^https:\/\//.test(u))u='https://'+u;return u};
+RELAY.on=()=>!!RELAY.url()&&!(typeof S!=='undefined'&&S.ui&&S.ui.air);
+RELAY.k=s=>String(s).replace(/[.#$\[\]\/]/g,'_');
+RELAY.req=async(path,method='GET',body,qs='')=>{const r=await fetch(RELAY.url()+'/'+path+'.json'+(qs?'?'+qs:''),{method,headers:body!==undefined?{'Content-Type':'application/json'}:{},body:body!==undefined?JSON.stringify(body):undefined,cache:'no-store'});
+  if(!r.ok){let m='';try{m=(await r.json()).error||''}catch(e){}throw new Error('Serveur '+r.status+(m?' · '+m:''))}return r.json()};
+RELAY.get=(p,qs)=>RELAY.req(p,'GET',undefined,qs);RELAY.put=(p,v)=>RELAY.req(p,'PUT',v);RELAY.post=(p,v)=>RELAY.req(p,'POST',v);RELAY.patch=(p,v)=>RELAY.req(p,'PATCH',v);RELAY.del=p=>RELAY.req(p,'DELETE');
+RELAY.test=async u=>{const o=S.fbUrl;if(u!==undefined)S.fbUrl=u;try{const k='ping/'+RELAY.k((S.device&&S.device.id)||'x');await RELAY.put(k,{t:Date.now()});const v=await RELAY.get(k);return !!(v&&v.t)}finally{if(u!==undefined)S.fbUrl=o}};
+/* flux en direct (EventSource) : cb(chemin, données) ; renvoie une fonction d'arrêt */
+RELAY.stream=(path,cb,onErr)=>{let es=null,dead=false,retry=0;
+  const open=()=>{if(dead)return;try{es=new EventSource(RELAY.url()+'/'+path+'.json')}catch(e){return setTimeout(open,4000)}
+    const h=e=>{retry=0;try{const j=JSON.parse(e.data);cb(e.type,j.path,j.data)}catch(_e){}};es.addEventListener('put',h);es.addEventListener('patch',h);
+    es.addEventListener('cancel',()=>{onErr&&onErr('cancel')});es.onerror=()=>{if(dead)return;if(es.readyState===2){es.close();setTimeout(open,Math.min(15000,1000*(++retry)))}}};
+  open();return()=>{dead=true;try{es&&es.close()}catch(e){}}};
+/* ---------- gros fichiers : découpés en morceaux de 1 Mo, jusqu'à 11 Go ---------- */
+RELAY.MAX=11*1024**3;RELAY.CH=1024*1024;
+const rB64e=u8=>{let s='';const n=0x8000;for(let i=0;i<u8.length;i+=n)s+=String.fromCharCode.apply(null,u8.subarray(i,i+n));return btoa(s)};
+const rB64d=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+RELAY.rB64e=rB64e;RELAY.rB64d=rB64d;
+RELAY.putBlob=async(blob,onp)=>{if(blob.size>RELAY.MAX)throw new Error('Fichier trop gros (11 Go maximum)');const id='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);const n=Math.max(1,Math.ceil(blob.size/RELAY.CH));
+  await RELAY.put('blobs/'+id+'/m',{size:blob.size,type:blob.type||'',n,t:Date.now(),done:false});let sent=0,next=0;
+  const worker=async()=>{while(next<n){const i=next++;const u=new Uint8Array(await blob.slice(i*RELAY.CH,(i+1)*RELAY.CH).arrayBuffer());let ok=false,tries=0;while(!ok){try{await RELAY.put('blobs/'+id+'/c/'+i,rB64e(u));ok=true}catch(e){if(++tries>4)throw e;await new Promise(r=>setTimeout(r,800*tries))}}sent+=u.length;onp&&onp(sent/blob.size)}};
+  await Promise.all([worker(),worker(),worker()]);await RELAY.patch('blobs/'+id+'/m',{done:true});return id};
+RELAY.getBlob=async(id,onp)=>{const m=await RELAY.get('blobs/'+id+'/m');if(!m)throw new Error('Fichier introuvable sur le serveur');const parts=new Array(m.n);let got=0,next=0;
+  const worker=async()=>{while(next<m.n){const i=next++;const s=await RELAY.get('blobs/'+id+'/c/'+i);if(typeof s!=='string')throw new Error('Morceau manquant');parts[i]=rB64d(s);got+=parts[i].length;onp&&onp(got/Math.max(1,m.size))}};
+  await Promise.all([worker(),worker(),worker()]);return new Blob(parts,{type:m.type||''})};
+RELAY.delBlob=id=>RELAY.del('blobs/'+id).catch(()=>{});
+
+/* ---------- RPeer : même interface que PeerJS, mais tout passe par le serveur ---------- */
+const rEnc=async v=>{if(v instanceof Blob)return{$B:rB64e(new Uint8Array(await v.arrayBuffer())),ty:v.type};if(v instanceof ArrayBuffer)return{$b:rB64e(new Uint8Array(v))};if(ArrayBuffer.isView(v))return{$b:rB64e(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))};
+  if(Array.isArray(v)){const o=[];for(const x of v)o.push(await rEnc(x));return o}if(v&&typeof v==='object'){const o={};for(const k in v)if(v[k]!==undefined)o[k]=await rEnc(v[k]);return o}return v===undefined?null:v};
+const rDec=v=>{if(v&&typeof v==='object'){if(typeof v.$b==='string'&&Object.keys(v).length===1)return rB64d(v.$b).buffer;if(typeof v.$B==='string')return new Blob([rB64d(v.$B)],{type:v.ty||''});if(Array.isArray(v))return v.map(rDec);const o={};for(const k in v)o[k]=rDec(v[k]);return o}return v};
+class REm{constructor(){this._h={}}on(e,f){(this._h[e]=this._h[e]||[]).push(f);return this}off(e,f){this._h[e]=(this._h[e]||[]).filter(x=>x!==f);return this}_emit(e,...a){(this._h[e]||[]).slice().forEach(f=>{try{f(...a)}catch(x){console.error(x)}})}}
+class RConn extends REm{constructor(peer,other,cid,meta){super();Object.assign(this,{peer:other,_p:peer,_cid:cid,metadata:meta||{},open:false,_relay:true,_q:[],_fly:0,_n:0,_exp:0,_buf:new Map(),reliable:true})}
+  get bufferedAmount(){return this._q.length*65536}
+  send(d){if(!this._closed){this._q.push(d);this._pump()}}
+  async _pump(){while(this._fly<6&&this._q.length&&!this._closed){const d=this._q.shift();const n=this._n++;this._fly++;
+      (async()=>{let tries=0;for(;;){try{await this._p._tx(this.peer,{c:this._cid,k:'d',n,d:await rEnc(d)});break}catch(e){if(++tries>4){this._emit('error',e);break}await new Promise(r=>setTimeout(r,600*tries))}}this._fly--;this._pump()})()}}
+  _rx(m){if(m.k==='d'){this._buf.set(m.n,m.d);while(this._buf.has(this._exp)){const d=this._buf.get(this._exp);this._buf.delete(this._exp);this._exp++;this._emit('data',rDec(d))}}else if(m.k==='c')this._end(false)}
+  _end(tell){if(this._closed)return;this._closed=true;this.open=false;if(tell)this._p._tx(this.peer,{c:this._cid,k:'c'}).catch(()=>{});this._p._conns.delete(this._cid);this._emit('close')}
+  close(){this._end(true)}}
+class RPeer extends REm{constructor(id,opts){super();if(id&&typeof id==='object'){opts=id;id=null}this.id=id||('r-'+Math.random().toString(36).slice(2,12));this.open=false;this.disconnected=false;this.destroyed=false;this._conns=new Map();this._k=RELAY.k(this.id);this._init()}
+  async _init(){const LSK='m11_rsid_'+this._k;let sid=null;try{sid=localStorage.getItem(LSK)}catch(e){}if(!sid){sid=Math.random().toString(36).slice(2);try{localStorage.setItem(LSK,sid)}catch(e){}}this._sid=sid;
+    try{const cur=await RELAY.get('peers/'+this._k);if(this.destroyed)return;if(cur&&cur.s!==sid&&Date.now()-(cur.t||0)<45000){this._emit('error',{type:'unavailable-id',message:'Code déjà utilisé'});return}
+      await RELAY.del('inbox/'+this._k).catch(()=>{});await this._beat();}catch(e){this._emit('error',{type:'network',message:e.message});setTimeout(()=>{if(!this.destroyed&&!this.open)this._init()},6000);return}
+    this._hb=setInterval(()=>this._beat().catch(()=>{}),20000);
+    this._stop=RELAY.stream('inbox/'+this._k,(ev,path,data)=>{if(data==null)return;if(path==='/'){if(typeof data==='object')for(const k in data)this._in(k,data[k])}else this._in(path.slice(1).split('/')[0],data)});
+    this.open=true;this._emit('open',this.id)}
+  _beat(){return RELAY.put('peers/'+this._k,{t:Date.now(),s:this._sid})}
+  _tx(to,m){m.f=this.id;return RELAY.post('inbox/'+RELAY.k(to),m)}
+  _in(key,m){if(!m||typeof m!=='object'||!m.c)return;RELAY.del('inbox/'+this._k+'/'+key).catch(()=>{});
+    let c=this._conns.get(m.c);
+    if(m.k==='o'){if(c)return;c=new RConn(this,m.f,m.c,m.m);this._conns.set(m.c,c);this._emit('connection',c);this._tx(m.f,{c:m.c,k:'a'}).catch(()=>{});setTimeout(()=>{c.open=true;c._emit('open')},0);return}
+    if(!c)return;if(m.k==='a'){if(!c.open){c.open=true;clearTimeout(c._to);c._emit('open')}return}c._rx(m)}
+  connect(other,opt={}){const cid=Math.random().toString(36).slice(2,12);const c=new RConn(this,other,cid,opt.metadata);this._conns.set(cid,c);
+    (async()=>{try{const p=await RELAY.get('peers/'+RELAY.k(other));if(!p||Date.now()-(p.t||0)>60000){c._end(false);this._emit('error',{type:'peer-unavailable',message:other});return}
+        await this._tx(other,{c:cid,k:'o',m:opt.metadata||null});c._to=setTimeout(()=>{if(!c.open){c._end(false);this._emit('error',{type:'peer-unavailable',message:other})}},9000)}catch(e){c._end(false);this._emit('error',{type:'network',message:e.message})}})();return c}
+  reconnect(){if(this._stop){this._stop();this._stop=null}this.open=false;this._init()}
+  disconnect(){this.disconnected=true}
+  destroy(){if(this.destroyed)return;this.destroyed=true;this.open=false;clearInterval(this._hb);this._stop&&this._stop();[...this._conns.values()].forEach(c=>c._end(true));if(this._sid)RELAY.del('peers/'+this._k).catch(()=>{});this._emit('close')}}
+/* fabrique : serveur si configuré, sinon PeerJS (P2P) */
+const XPeer=(...a)=>RELAY.on()?new RPeer(...a):new Peer(...a);
+const XPeerLoad=()=>RELAY.on()?Promise.resolve():loadScript(CDN.peer);
+window.RELAY=RELAY;window.RPeer=RPeer;
+
 /* =====================================================================
    modestOS 11 — Xstore (refait) : découvrir, installer, mettre à jour,
    publier une application (formulaire + fichier HTML),
@@ -1388,6 +1493,23 @@ XSCAN.run=(o)=>new Promise(async done=>{
   pct.textContent=verdict==='ok'?'Analyse terminée':verdict==='warn'?'Analyse terminée · avertissements':'Menace détectée';if(navigator.vibrate)navigator.vibrate(verdict==='block'?[60,60,60]:[15,40,15]);
   R.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;ov.classList.add('out');setTimeout(()=>ov.remove(),300);done({ok:b.dataset.x==='yes',verdict,score,findings:F,perms:P})}});
 S.store=Object.assign({gh:{owner:'',repo:'',branch:'main',token:''},local:[],remote:[],remoteT:0,cat:'all'},S.store||{});
+/* autorisations qu'une application peut demander (choisies par le développeur, acceptées à l'installation) */
+const XPERMS=[['camera','Appareil photo','Prendre des photos et filmer','<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'],
+  ['micro','Microphone','Enregistrer du son','<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>'],
+  ['gallery','Galerie','Voir vos photos et vidéos','<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'],
+  ['photos','Enregistrer des photos','Ajouter des photos et vidéos à la Galerie','<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'],
+  ['files','Fichiers','Lire et créer des fichiers','<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>'],
+  ['wallpaper','Fond d\'écran','Changer le fond d\'écran','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/>'],
+  ['install','Installer des applications','Installer d\'autres applications','<path d="M12 3v12M7 10l5 5 5-5"/><rect x="3" y="17" width="18" height="4" rx="1.5"/>'],
+  ['location','Position','Connaître votre position','<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/>'],
+  ['notif','Notifications','Vous envoyer des notifications','<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>'],
+  ['net','Internet','Se connecter à Internet','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'],
+  ['clipboard','Presse-papiers','Lire et copier du texte','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/>'],
+  ['xsharing','X-Sharing','Envoyer des fichiers à d\'autres appareils','<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/>'],
+  ['vibrate','Vibreur','Faire vibrer le téléphone','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/>'],
+  ['settings','Réglages','Changer le thème et la luminosité','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>']];
+const XPERM_GUESS={'Caméra':'camera','Microphone':'micro','Position':'location','Notifications':'notif'};
+window.XPERMS=XPERMS;
 const XCATS=[['all','Tout'],['tools','Outils'],['prod','Productivité'],['games','Jeux'],['social','Social'],['edu','Éducation'],['media','Multimédia'],['other','Autre']];
 const catName=k=>(XCATS.find(c=>c[0]===k)||[0,'Autre'])[1];
 const slug=s=>String(s||'app').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'app';
@@ -1408,11 +1530,17 @@ const instOf=a=>a.src==='sys'?(!S.uninst.includes(a.k)):S.uapps.find(u=>u.id===a
 const verCmp=(x,y)=>{const p=s=>String(s||'0').split(/[.\-]/).map(n=>parseInt(n)||0);const A=p(x),B=p(y);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)!==(B[i]||0))return(A[i]||0)-(B[i]||0)}return 0};
 const stateOf=a=>{const i=instOf(a);if(!i)return'get';if(a.src!=='sys'&&i.ver&&a.ver&&verCmp(a.ver,i.ver)>0)return'upd';return'open'};
 async function htmlOf(a){if(a.src==='sys')return oaHTML(a.k);if(a.src==='net')return XN2.html(a);if(a.src==='local'){const r=await DB.get('kv','pub_'+a.id);return r&&r.v}const r=await fetch(GH.raw(a.html)+'?t='+Date.now());if(!r.ok)throw new Error('Téléchargement impossible');return r.text()}
-async function installApp(a,btn){if(btn){btn.classList.add('dl');btn.style.setProperty('--p',0)}
+async function installApp(a,btn){if(XN2.banned&&XN2.banned(a.id)){notch('Application bannie du Xstore','err',2000);return false}
+  const P=(a.perms||[]).filter(k=>XPERMS.some(x=>x[0]===k));if(a.src!=='sys'&&P.length&&!(await permAsk(a,P)))return false;
+  if(btn){btn.classList.add('dl');btn.style.setProperty('--p',0)}
   try{let p=0;const ti=setInterval(()=>{p=Math.min(.9,p+.12);btn&&btn.style.setProperty('--p',p)},90);const html=await htmlOf(a);clearInterval(ti);if(!html)throw new Error('Fichier introuvable');
     btn&&btn.style.setProperty('--p',1);await sleep(250);
-    if(a.src==='sys')await OS.install({id:a.id,name:a.name,html});else{await OS.install({id:a.id,name:a.name,icon:a.icon,html,category:catName(a.cat),ver:a.ver,dev:a.dev,force:true,orient:a.orient||'auto'})}
+    if(a.src==='sys')await OS.install({id:a.id,name:a.name,html});else{await OS.install({id:a.id,name:a.name,icon:a.icon,html,category:catName(a.cat),ver:a.ver,dev:a.dev,force:true,orient:a.orient||'auto',perms:P})}
     return true}catch(e){notch(e.message||'Installation impossible','err');return false}finally{btn&&btn.classList.remove('dl')}}
+/* fenêtre « Cette application pourra… » avant l'installation */
+const permAsk=(a,P)=>new Promise(r=>{const sh=OS.sheet('Installer '+esc(a.name)+' ?',`<p class="sub">Cette application pourra :</p><div class="xpl">${P.map(k=>{const x=XPERMS.find(z=>z[0]===k);return`<div><span>${IC(x[3])}</span><b>${x[1]}</b><small>${x[2]}</small></div>`}).join('')}</div><p class="gf">Vous pourrez retirer une autorisation dans Paramètres › Applications.</p><div class="foot"><button class="btn sec" id="paN">Annuler</button><button class="btn" id="paY">Installer</button></div>`);
+  let done=false;sh.querySelector('#paY').onclick=()=>{done=true;r(true);sh.close()};sh.querySelector('#paN').onclick=()=>{done=true;r(false);sh.close()};
+  const obs=new MutationObserver(()=>{if(!sh.isConnected){obs.disconnect();if(!done)r(false)}});obs.observe(document.body,{childList:true})});
 /* image → data URL redimensionnée */
 async function imgData(file,max,square){const b=await createImageBitmap(file);const c=document.createElement('canvas');if(square){c.width=c.height=max;const s=Math.max(max/b.width,max/b.height);c.getContext('2d').drawImage(b,(max-b.width*s)/2,(max-b.height*s)/2,b.width*s,b.height*s);return c.toDataURL('image/png')}
   const s=Math.min(1,max/Math.max(b.width,b.height));c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
@@ -1446,6 +1574,7 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
       B.innerHTML=head('Mes apps')+(acc?`<div class="xacc"><span class="xav">${esc(acc.pseudo[0].toUpperCase())}</span><div><b>${esc(acc.pseudo)}${acc.admin?' <i class="xadm">ADMIN</i>':''}</b><small>Compte développeur Xstore</small></div><button class="xbtn open" data-acc="out"><span>Déconnexion</span></button></div>`:`<button class="xacc in" data-t="pub"><span class="xav">?</span><div><b>Se connecter</b><small>Créez un compte pour publier vos applications</small></div></button>`)
         +(subs.length?`<div class="gl">Mes demandes de publication</div><div class="grp xlist">${subs.map(x=>`<div class="xrow"><img class="xic" src="${x.icon||ICO.xstore}" alt=""><div class="xtx"><b>${esc(x.name)} <small style="display:inline">v${esc(x.ver)}</small></b><small>${x.st==='pending'?'En attente de validation · envoyée '+ago2(x.sentAt):x.st==='ok'?'Acceptée et publiée':'Refusée'+(x.reason?' : '+esc(x.reason):'')}</small></div><span class="xst2 ${x.st}">${x.st==='pending'?'En attente':x.st==='ok'?'Publiée':'Refusée'}</span></div>`).join('')}</div>`:'')+(ups.length?`<div class="xupd"><b>${ups.length} mise${ups.length>1?'s':''} à jour disponible${ups.length>1?'s':''}</b><button class="xbtn upd" data-allupd="1"><span>Tout mettre à jour</span></button></div>`:'')
         +`<div class="gl">Installées (${inst.length})</div>${inst.length?`<div class="grp xlist">${inst.map(card).join('')}</div>`:'<div class="empty">Aucune application installée</div>'}`
+        +(acc?(()=>{const my=(S.store.net||[]).filter(a=>a.dev===acc.pseudo||(acc.admin&&a.dev==='ADMIN'));return my.length?`<div class="gl">Mes applications sur le Xstore</div><div class="grp xlist">${my.map(a=>`<div class="xrow" data-open="${esc(a.id)}"><img class="xic" src="${a.icon||ICO.xstore}" alt=""><div class="xtx"><b>${esc(a.name)}</b><small>v${esc(a.ver||'')} · publiée pour tous</small></div><button class="xbtn open" data-edit="${esc(a.id)}"><span>Mise à jour</span></button></div>`).join('')}</div>`:''})():'')
         +`<div class="gl">Mes publications (${mine.length})</div>${mine.length?`<div class="grp xlist">${mine.map(a=>`<div class="xrow" data-open="${esc(a.id)}"><img class="xic" src="${a.icon||ICO.xstore}" alt=""><div class="xtx"><b>${esc(a.name)}</b><small>v${esc(a.ver)} · ${a.src==='gh'?'Publiée sur GitHub':'Publiée sur ce téléphone'}</small></div><button class="xbtn open" data-edit="${esc(a.id)}"><span>Modifier</span></button></div>`).join('')}</div>`:'<div class="empty">Vous n\'avez rien publié.<br>Onglet « Publier » pour partager votre application.</div>'}`}};
   const bindSearch=()=>{const i=B.querySelector('#xq');if(!i)return;i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const n=B.querySelector('#xq');n.focus();n.setSelectionRange(p,p)}};
   /* ---------- fiche d'une application ---------- */
@@ -1472,9 +1601,10 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
       <div class="f xori" id="pOw" style="${e.cat==='games'?'':'display:none'}"><label>Lancement du jeu</label><div class="seg" id="pO">${[['auto','Automatique'],['portrait','Portrait'],['landscape','Paysage']].map(([k,n])=>`<button type="button" data-o="${k}" class="${(e.orient||'auto')===k?'on':''}"><i class="ori ori-${k}"></i>${n}</button>`).join('')}</div></div>
       <div class="f"><label>Développeur</label><input id="pD" maxlength="40" value="${esc(e.dev||((S.profile&&S.profile.first||'')+' '+(S.profile&&S.profile.last||'')).trim())}"></div>
       <div class="f"><label>Description *</label><textarea id="pT" maxlength="2000" rows="4">${esc(e.desc||'')}</textarea></div>
-      <div class="f"><label>Fichier HTML de l'application *</label><button class="xfile" id="pH">${IC('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>')}<span id="pHn">${edit?'Garder le fichier actuel ou en choisir un nouveau':'Choisir un fichier .html'}</span></button></div>
+      <div class="f"><label>Autorisations demandées</label><div class="xperm" id="pP">${XPERMS.map(([k,n,d,ic])=>`<button type="button" data-p="${k}" class="${(e.perms||[]).includes(k)?'on':''}"><span>${IC(ic)}</span><b>${n}</b><small>${d}</small><i></i></button>`).join('')}</div><div class="gf">L'application ne pourra utiliser que ce que vous cochez. L'utilisateur les verra avant d'installer.</div></div>
+      <div class="f"><label>Fichier HTML de l'application * <small style="opacity:.6">(11 Go max.)</small></label><button class="xfile" id="pH">${IC('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>')}<span id="pHn">${edit?'Garder le fichier actuel ou en choisir un nouveau':'Choisir un fichier .html'}</span></button></div>
       <div class="f"><label>Captures d'écran (facultatif, 4 max.)</label><div class="xshp" id="pS">${(e.shots||[]).filter(s=>/^data:/.test(s)).map(s=>`<img src="${s}">`).join('')}<button id="pSa">+</button></div></div>
-      <div class="f"><label>Publier sur</label><div class="seg" id="pW"><button data-w="review" class="on">Xstore public</button><button data-w="local">Ce téléphone</button>${XN2.cur()&&XN2.cur().admin&&can?'<button data-w="gh">GitHub direct</button>':''}</div></div>
+      <div class="f"><label>Publier sur</label><div class="seg" id="pW"><button data-w="review" class="on">Xstore public</button><button data-w="local">Ce téléphone</button>${XN2.cur()&&XN2.cur().admin?'<button data-w="direct">Publier directement</button>':''}${XN2.cur()&&XN2.cur().admin&&can?'<button data-w="gh">GitHub direct</button>':''}</div></div>
       <div class="gf" id="pWi" style="margin-top:-8px"></div>
       <label class="chk"><input type="checkbox" id="pOk"><span>Je certifie que cette application m'appartient et ne contient rien de malveillant.</span></label>
       <div class="msg err" id="pM"></div>
@@ -1482,12 +1612,13 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
       <input type="file" id="fI" accept="image/*" hidden><input type="file" id="fH" accept=".html,.htm,text/html" hidden><input type="file" id="fS" accept="image/*" multiple hidden>`;
     let orient=e.orient||'auto';B.querySelector('#pC').onchange=ev=>{const w=B.querySelector('#pOw');w.style.display=ev.target.value==='games'?'':'none';if(ev.target.value==='games')w.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:300})};
     B.querySelector('#pO').onclick=ev=>{const b=ev.target.closest('[data-o]');if(!b)return;orient=b.dataset.o;B.querySelectorAll('#pO button').forEach(x=>x.classList.toggle('on',x===b))};
-    let icon=e.icon||'',html=null,shots=(e.shots||[]).filter(s=>/^data:/.test(s)),where='review';
-    const wi=()=>{B.querySelector('#pWi').innerHTML=where==='review'?`Votre application sera envoyée à l'équipe Xstore : l'ADMIN la teste puis autorise sa publication pour tous les modestOS 11. Compte : <b>${esc(XN2.cur().pseudo)}</b>.`:where==='gh'?(can?`Visible par tous les appareils modestOS connectés au dépôt <b>${esc(S.store.gh.owner+'/'+S.store.gh.repo)}</b>.`:'Configurez d\'abord GitHub (roue dentée en haut) : dépôt et jeton.'):'Visible dans votre Xstore. Partagez-la ensuite avec X-Sharing.'};wi();
+    let icon=e.icon||'',html=null,shots=(e.shots||[]).filter(s=>/^data:/.test(s)),where='review',perms=new Set(e.perms||[]),hsize=0;
+    B.querySelector('#pP').onclick=ev=>{const b=ev.target.closest('[data-p]');if(!b)return;const k=b.dataset.p;perms.has(k)?perms.delete(k):perms.add(k);b.classList.toggle('on',perms.has(k));b.animate([{transform:'scale(.95)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.3,1.6,.5,1)'})};
+    const wi=()=>{B.querySelector('#pWi').innerHTML=where==='direct'?'En tant qu\'ADMIN, l\'application est publiée tout de suite pour tous les modestOS 11, sans validation.':where==='review'?`Votre application sera envoyée à l'équipe Xstore : l'ADMIN la teste puis autorise sa publication pour tous les modestOS 11. Compte : <b>${esc(XN2.cur().pseudo)}</b>.`:where==='gh'?(can?`Visible par tous les appareils modestOS connectés au dépôt <b>${esc(S.store.gh.owner+'/'+S.store.gh.repo)}</b>.`:'Configurez d\'abord GitHub (roue dentée en haut) : dépôt et jeton.'):'Visible dans votre Xstore. Partagez-la ensuite avec X-Sharing.'};wi();
     B.querySelector('#pW').onclick=ev=>{const b=ev.target.closest('[data-w]');if(!b)return;where=b.dataset.w;B.querySelectorAll('#pW button').forEach(x=>x.classList.toggle('on',x===b));wi()};
     B.querySelector('#pIcon').onclick=()=>B.querySelector('#fI').click();B.querySelector('#pH').onclick=()=>B.querySelector('#fH').click();B.querySelector('#pSa').onclick=()=>B.querySelector('#fS').click();
     B.querySelector('#fI').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;icon=await imgData(f,192,true);B.querySelector('#pIcon').innerHTML=`<img src="${icon}">`};
-    B.querySelector('#fH').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const t=await f.text();if(!/<html|<!doctype|<body|<script|<div/i.test(t)){B.querySelector('#pHn').textContent='Ce fichier ne ressemble pas à une page HTML';return}html=t;B.querySelector('#pHn').textContent=f.name+' · '+fmtB(f.size);B.querySelector('#pH').classList.add('ok')};
+    B.querySelector('#fH').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;if(f.size>11*1024**3){B.querySelector('#pHn').textContent='Fichier trop gros : 11 Go maximum';return}hsize=f.size;const t=await f.text();if(!/<html|<!doctype|<body|<script|<div/i.test(t)){B.querySelector('#pHn').textContent='Ce fichier ne ressemble pas à une page HTML';return}html=t;B.querySelector('#pHn').textContent=f.name+' · '+fmtB(f.size);B.querySelector('#pH').classList.add('ok')};
     B.querySelector('#fS').onchange=async ev=>{for(const f of [...ev.target.files].slice(0,4-shots.length))shots.push(await imgData(f,720,false));B.querySelector('#pS').innerHTML=shots.map(s=>`<img src="${s}">`).join('')+(shots.length<4?'<button id="pSa">+</button>':'');const a=B.querySelector('#pSa');if(a)a.onclick=()=>B.querySelector('#fS').click()};
     B.querySelector('#pGo').onclick=async()=>{const m=B.querySelector('#pM'),v=id=>B.querySelector(id).value.trim();
       const name=v('#pN'),ver=v('#pV'),desc=v('#pT');
@@ -1495,9 +1626,11 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
       if(desc.length<10)return m.textContent='Décrivez l\'application (10 caractères minimum)';if(!html&&!edit)return m.textContent='Choisissez le fichier HTML';if(!B.querySelector('#pOk').checked)return m.textContent='Cochez la case de certification';
       if(where==='gh'&&!can)return m.textContent='GitHub n\'est pas configuré';m.textContent='';
       if(!html&&edit)html=await htmlOf(edit).catch(()=>null);if(!html)return m.textContent='Fichier HTML introuvable';
+      if(edit&&edit.src==='net'){const own=XN2.owner(edit.id);if(own&&own!==XN2.cur().pseudo&&!XN2.cur().admin)return m.textContent='Seul '+own+' peut mettre à jour cette application';where=where==='local'?'review':where}
       const app={id:edit?edit.id:'x_'+slug(name)+'-'+uid().slice(-4),name,ver,cat:v('#pC'),dev:v('#pD')||'Anonyme',desc,icon,size:new Blob([html]).size,updated:Date.now(),by:S.device.xscode,orient:v('#pC')==='games'?orient:'auto'};
-      const rep=await XSCAN.run({html,name,icon,shots,id:app.id,existing:allApps(),context:'publish',dupBlock:!edit,needIcon:true});if(!rep.ok)return;app.perms=rep.perms;app.score=rep.score;
+      const rep=await XSCAN.run({html,name,icon,shots,id:app.id,existing:allApps(),context:'publish',dupBlock:!edit,needIcon:true});if(!rep.ok)return;(rep.perms||[]).forEach(t=>{const k=XPERM_GUESS[t];if(k&&!perms.has(k)){perms.add(k);notch('Autorisation ajoutée : '+t,'info',1600)}});app.perms=[...perms];app.score=rep.score;
       app.dev=XN2.cur().pseudo;if(where==='review'){await sendReview(app,html,shots,rep);return}
+      if(where==='direct'){try{notch('Publication…','info',0);await XN2.adminPublish(app,html,shots,rep);notch(app.name+' est publiée pour tous','ok',2000);tab='admin';drawTabs();render()}catch(err){m.textContent=err.message}return}
       await publish(app,html,shots,where)}};
   const sendReview=async(app,html,shots,rep)=>{const ov=h(`<div class="xpub"><div class="xpc"><img src="${app.icon}"><b>${esc(app.name)}</b><div class="xsteps"><div data-s="0">Préparation du paquet</div><div data-s="1">Envoi à l'équipe Xstore</div><div data-s="2">En attente de validation</div></div><div class="pbar"><i></i></div><small id="xpm"></small></div></div>`);document.body.appendChild(ov);
     const step=(i,p)=>{ov.querySelectorAll('[data-s]').forEach(d=>{d.classList.toggle('done',+d.dataset.s<i);d.classList.toggle('cur',+d.dataset.s===i)});ov.querySelector('.pbar i').style.width=(p*100)+'%'};
@@ -1512,9 +1645,18 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
   const adminView=async()=>{const Qs=S.store.queue||[];B.innerHTML=head('Validation',`<button class="xgear" data-adm="sync" aria-label="Actualiser">${IC('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>')}</button>`)+`<div class="xadmh"><b>${Qs.length}</b><span>demande${Qs.length>1?'s':''} en attente</span></div>`
       +(Qs.length?`<div class="xqlist">${Qs.map((q,i)=>`<div class="xq" style="--i:${i}"><div class="xqh"><img src="${q.icon||ICO.xstore}" alt=""><div><b>${esc(q.name)} <small>v${esc(q.ver)}</small></b><small>${esc(catName(q.cat))} · par ${esc(q.by||'?')} · ${ago2(q.sent||Date.now())}</small></div><span class="xsc ${q.scan&&q.scan.score>=80?'ok':q.scan&&q.scan.score>=50?'warn':'bad'}">${q.scan?q.scan.score:'?'}</span></div><p>${esc((q.desc||'').slice(0,160))}</p>${q.scan&&q.scan.findings&&q.scan.findings.length?`<div class="xqf">${q.scan.findings.slice(0,4).map(f=>`<span>${esc(f.replace(/^\w+:/,''))}</span>`).join('')}</div>`:''}
         <div class="xqb"><button class="btn sec" data-adm="test" data-i="${i}">Tester</button><button class="btn sec" data-adm="ko" data-i="${i}" style="color:var(--err)">Refuser</button><button class="btn" data-adm="ok" data-i="${i}">Accepter</button></div></div>`).join('')}</div>`:`<div class="empty">Aucune demande pour le moment.<br>Les applications envoyées depuis n'importe quel modestOS 11 arrivent ici.</div>`)
+      +`<button class="btn sec xadmnew" data-adm="new">${IC('<path d="M12 5v14M5 12h14"/>')} Créer et publier une application</button>`
+      +`<div class="gl">Applications publiées (${(S.store.net||[]).length})</div>`+((S.store.net||[]).length?`<div class="grp xlist">${S.store.net.map(a=>`<div class="xrow"><img class="xic" src="${a.icon||ICO.xstore}" alt=""><div class="xtx"><b>${esc(a.name)} <small style="display:inline">v${esc(a.ver||'')}</small></b><small>${esc(a.dev||'?')}${a.size?' · '+fmtB(a.size):''}</small></div><button class="xbtn open" data-adm="del" data-id="${esc(a.id)}"><span>Supprimer</span></button><button class="xbtn xban2" data-adm="ban" data-id="${esc(a.id)}"><span>Bannir</span></button></div>`).join('')}</div>`:'<div class="empty">Aucune application publiée</div>')
+      +(Object.keys(S.store.bans||{}).length?`<div class="gl">Applications bannies</div><div class="grp xlist">${Object.values(S.store.bans).map(b=>`<div class="xrow"><span class="xic xbic">${IC('<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>')}</span><div class="xtx"><b>${esc(b.name||b.id)}</b><small>${esc(b.reason||'Sans raison')} · ${ago2(b.t||Date.now())}</small></div><button class="xbtn open" data-adm="unban" data-id="${esc(b.id)}"><span>Débannir</span></button></div>`).join('')}</div>`:'')
       +`<p class="gf">Les demandes sont reçues par le réseau Xstore. Une application acceptée apparaît dans le catalogue de tous les modestOS 11${GH.canPub()?' et sur GitHub':''}.</p>`};
-  const adminAct=async(k,i)=>{const q=(S.store.queue||[])[i];if(k==='sync'){notch('Actualisation…','info',800);await XN2.sync();drawTabs();render();return}if(!q)return;
-    const html=(await DB.get('kv','q_'+q.id+'@'+q.ver).catch(()=>null)||{}).v;
+  const adminAct=async(k,i,id)=>{const q=(S.store.queue||[])[i];if(k==='sync'){notch('Actualisation…','info',800);await XN2.sync();drawTabs();render();return}
+    if(k==='new'){tab='pub';root.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='pub'));pubForm();const d=B.querySelector('#pW [data-w="direct"]');d&&d.click();return}
+    if(k==='del'||k==='ban'){const a=(S.store.net||[]).find(x=>x.id===id);if(!a)return;let reason='';
+      if(k==='ban'){reason=await XN2.reasonAsk();if(reason===null)return}else if(!await ask('Supprimer '+a.name+' du Xstore ?','Elle ne sera plus proposée. Les personnes qui l\'ont déjà gardent leur copie.','Supprimer',1))return;
+      try{notch(k==='ban'?'Bannissement…':'Suppression…','info',0);await XN2.remove(a,k==='ban',reason);notch(k==='ban'?a.name+' est bannie : elle sera désinstallée partout':a.name+' supprimée','ok',2200);render()}catch(e){notch(e.message,'err',2500)}return}
+    if(k==='unban'){try{await XN2.unban(id);notch('Application débannie','ok',1600);render()}catch(e){notch(e.message,'err',2500)}return}
+    if(!q)return;
+    let html=null;if(k==='test'||k==='ok'){try{html=await XN2.qhtml(q)}catch(e){return notch(e.message,'err',2500)}}
     const dec=async(ok,reason)=>{try{notch(ok?'Publication…':'Refus…','info',0);await XN2.decide(q,ok,reason);notch(ok?q.name+' est publiée':'Demande refusée',ok?'ok':'info',1800);drawTabs();render()}catch(e){notch(e.message,'err',2500)}};
     if(k==='test'){if(!html)return notch('Fichier introuvable','err');XN2.test(q,html,dec)}
     if(k==='ok'){if(!html)return notch('Fichier introuvable','err');if(await ask('Accepter '+q.name+' ?','Elle sera publiée pour tous les modestOS 11.','Publier'))dec(true,'')}
@@ -1547,7 +1689,7 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
     try{S.store.remote=await GH.catalog();S.store.remoteT=Date.now();save()}catch(e){notch(e.message,'err',2200)}loading=false;if(root.isConnected&&!root.querySelector('.xdet'))render()};
   root.addEventListener('click',async e=>{if(e.target.closest('.xdet'))return;const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render();B.parentElement.scrollTop=0;return}
     if(e.target.closest('[data-cfg]'))return cfg();
-    const ad=e.target.closest('[data-adm]');if(ad)return adminAct(ad.dataset.adm,+ad.dataset.i);
+    const ad=e.target.closest('[data-adm]');if(ad)return adminAct(ad.dataset.adm,+ad.dataset.i,ad.dataset.id);
     const ac=e.target.closest('[data-acc]');if(ac){XN2.logout();drawTabs();tab='home';render();return}
     const c=e.target.closest('[data-cat]');if(c){S.store.cat=c.dataset.cat;save();render();return}
     const cg=e.target.closest('[data-catgo]');if(cg){S.store.cat=cg.dataset.catgo;tab='home';render();return}
@@ -1582,7 +1724,7 @@ XN2.sync=async(quiet)=>{if(S.ui.air||!navigator.onLine)return;if(XN2._busy)retur
 XN2._sync=async(quiet)=>{let L;try{L=await XN2.poll()}catch(e){if(!quiet)notch(e.message,'err',2000);return}const st=S.store;let ch=false;
   for(const d of L){
     if(d.t==='dev'&&d.pseudo&&!st.devs.some(x=>x.pseudo.toLowerCase()===d.pseudo.toLowerCase())){st.devs.push({pseudo:d.pseudo,salt:d.salt,h:d.h,ts:d.ts});ch=true}
-    if(d.t==='cat'&&Array.isArray(d.apps)&&(d._t>(st.catT||0))){st.catT=d._t;st.net=d.apps.map(a=>Object.assign({},a,{src:'net'}));(d.devs||[]).forEach(v=>{if(!st.devs.some(x=>x.pseudo.toLowerCase()===v.pseudo.toLowerCase()))st.devs.push(v)});ch=true}
+    if(d.t==='cat'&&Array.isArray(d.apps)&&(d._t>(st.catT||0))){st.catT=d._t;st.net=d.apps.map(a=>Object.assign({},a,{src:'net'}));if(d.bans)st.bans=d.bans;(d.devs||[]).forEach(v=>{if(!st.devs.some(x=>x.pseudo.toLowerCase()===v.pseudo.toLowerCase()))st.devs.push(v)});ch=true}
     if(d.t==='pkg'&&d.id&&d.html){try{const k='net_'+d.id+'@'+d.ver;const have=await DB.get('kv',k);if(!have)await DB.put('kv',{id:k,v:d.html})}catch(e){}}
     if(d.t==='sub'&&st.acc&&st.acc.admin&&d.app&&!st.decided[d.app.id+'@'+d.app.ver]&&!st.queue.some(q=>q.id===d.app.id&&q.ver===d.app.ver)){try{await DB.put('kv',{id:'q_'+d.app.id+'@'+d.app.ver,v:d.html})}catch(e){}st.queue.unshift(Object.assign({},d.app,{by:d.by,shots:d.shots||[],sent:d._t,scan:d.scan||null}));ch=true;if(!quiet)notch('Nouvelle demande : '+d.app.name,'info',2200)}
     if(d.t==='dec'){const s=st.subs.find(x=>x.id===d.id&&x.ver===d.ver);if(s&&s.st==='pending'){s.st=d.st;s.reason=d.reason||'';s.dt=d._t;ch=true;try{addNotif({id:uid(),icon:d.st==='ok'?'ok':'info',title:'Xstore · '+s.name,text:d.st==='ok'?'Publication acceptée 🎉':'Publication refusée'+(d.reason?' : '+d.reason:'')})}catch(e){}}if(st.acc&&st.acc.admin)st.decided[d.id+'@'+d.ver]=d.st}
@@ -1591,7 +1733,7 @@ XN2._sync=async(quiet)=>{let L;try{L=await XN2.poll()}catch(e){if(!quiet)notch(e
   for(const s of st.subs.filter(x=>x.st==='pending'&&Date.now()-(x.sentAt||0)>2.5*36e5)){const r=await DB.get('kv','sub_'+s.id+'@'+s.ver).catch(()=>null);if(r){try{await XN2.post({t:'sub',by:s.by,app:s.meta,html:r.v,shots:s.shots||[]});s.sentAt=Date.now();ch=true}catch(e){}}}
   /* l'ADMIN republie le catalogue toutes les 6 h pour qu'il reste disponible */
   if(st.acc&&st.acc.admin&&st.adminCat&&Date.now()-(st.adminCatT||0)>6*36e5){try{await XN2.post({t:'cat',apps:st.adminCat,devs:st.devs});st.adminCatT=Date.now();ch=true}catch(e){}}
-  st.netT=Date.now();if(ch)save();return ch};
+  try{XN2.applyBans&&XN2.applyBans()}catch(e){}st.netT=Date.now();if(ch)save();return ch};
 XN2._sent={};
 setInterval(()=>{if(S.setup!==false&&(S.store.subs.some(s=>s.st==='pending')||(S.store.acc&&S.store.acc.admin)))XN2.sync(true)},4*60e3);
 setTimeout(()=>XN2.sync(true),9000);
@@ -1636,6 +1778,69 @@ XN2.linkSheet=(app)=>{const l=XN2.link(app&&app.id);const sh=OS.sheet(app?'Lien 
   :`<p class="sub">Pour avoir un lien public, mettez le fichier <b>xstore.html</b> (dossier modestOS-11-site) sur GitHub Pages, puis indiquez le dépôt dans la roue dentée du Xstore.</p><p class="gf">Le lien sera alors : https://VOTRE-PSEUDO.github.io/DÉPÔT/xstore.html</p>`);
   if(!l)return;loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(()=>{const q=sh.querySelector('#xlq');if(q)new QRCode(q,{text:l,width:170,height:170})}).catch(()=>{});
   sh.querySelector('#xlc').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(l).then(()=>notch('Lien copié','ok',1200))};sh.querySelector('#xls').onclick=()=>{if(navigator.share)navigator.share({title:'Xstore',url:l}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(l);notch('Lien copié','ok',1200)}}};
+
+/* =====================================================================
+   Xstore sur le serveur modestOS (Firebase) : catalogue permanent,
+   comptes, demandes, bannissements, gros fichiers (jusqu'à 11 Go)
+   xstore/devs · xstore/subs · xstore/apps · xstore/bans · blobs/
+   ===================================================================== */
+S.store.bans=S.store.bans||{};
+const FBK=s=>RELAY.k(String(s).toLowerCase());
+const subKey=(id,ver)=>RELAY.k(id+'@'+ver);
+XN2.fb=()=>typeof RELAY!=='undefined'&&RELAY.on();
+XN2.qhtml=async q=>{const k='q_'+q.id+'@'+q.ver;const r=await DB.get('kv',k).catch(()=>null);if(r&&r.v)return r.v;if(q.htmlB&&XN2.fb()){const b=await RELAY.getBlob(q.htmlB,p=>window.islandProg&&islandProg('Téléchargement · '+q.name,p));const t=await b.text();await DB.put('kv',{id:k,v:t}).catch(()=>{});return t}return null};
+const _post0=XN2.post,_sync0=XN2._sync,_signup0=XN2.signup,_login0=XN2.login,_submit0=XN2.submit,_decide0=XN2.decide,_html0=XN2.html;
+XN2._sync=async quiet=>{if(!XN2.fb())return _sync0(quiet);const st=S.store;let ch=false;
+  try{const [apps,devs,bans]=await Promise.all([RELAY.get('xstore/apps'),RELAY.get('xstore/devs'),RELAY.get('xstore/bans')]);
+    const arr=v=>Array.isArray(v)?v.filter(x=>x!=null):v&&typeof v==='object'?Object.values(v):[];
+    st.net=Object.values(apps||{}).filter(a=>a&&a.id).map(a=>Object.assign({},a,{src:'net',perms:arr(a.perms),shots:arr(a.shots)}));st.devs=Object.values(devs||{}).filter(Boolean);st.bans=bans||{};ch=true;
+    /* demandes : l'ADMIN reçoit la file, chaque développeur voit ses statuts */
+    if(st.acc&&st.acc.admin){const subs=await RELAY.get('xstore/subs')||{};const nq=[];for(const k in subs){const s=subs[k];if(s&&s.st==='pending'&&s.app)nq.push(Object.assign({},s.app,{perms:arr(s.app.perms),by:s.by,shots:arr(s.shots),sent:s.t,scan:s.scan||null,htmlB:s.htmlB,upd:!!s.upd}))}
+      const was=new Set((st.queue||[]).map(q=>q.id+'@'+q.ver));nq.filter(q=>!was.has(q.id+'@'+q.ver)).forEach(q=>{if(!quiet)notch('Nouvelle demande : '+q.name,'info',2200)});st.queue=nq.sort((a,b)=>(b.sent||0)-(a.sent||0))}
+    for(const s of st.subs.filter(x=>x.st==='pending')){const r=await RELAY.get('xstore/subs/'+subKey(s.id,s.ver)).catch(()=>null);if(r&&r.st&&r.st!=='pending'){s.st=r.st;s.reason=r.reason||'';s.dt=r.dt||Date.now();try{addNotif({id:uid(),icon:r.st==='ok'?'ok':'info',title:'Xstore · '+s.name,text:r.st==='ok'?'Publication acceptée 🎉':'Publication refusée'+(r.reason?' : '+r.reason:'')})}catch(e){}}}}
+  catch(e){if(!quiet)notch(e.message,'err',2200);return false}
+  XN2.applyBans();st.netT=Date.now();save();return ch};
+/* applications bannies : retirées de tous les appareils */
+XN2.applyBans=()=>{const b=S.store.bans||{};if(typeof S==='undefined'||!S.uapps)return;for(const a of S.uapps.slice()){if(b[FBK(a.id)]&&OS.uninstall){OS.uninstall(a.id,true);try{addNotif({id:uid(),icon:'info',title:'Xstore',text:'« '+a.name+' » a été bannie et désinstallée'+(b[FBK(a.id)].reason?' : '+b[FBK(a.id)].reason:'')})}catch(e){}}}};
+XN2.banned=id=>!!(S.store.bans||{})[FBK(id)];
+XN2.signup=async(pseudo,pw)=>{if(!XN2.fb())return _signup0(pseudo,pw);pseudo=pseudo.trim();if(!/^[\w\-. ]{3,20}$/.test(pseudo))throw new Error('Pseudo : 3 à 20 lettres ou chiffres');if(pseudo.toUpperCase()==='ADMIN')throw new Error('Ce pseudo est réservé');if(pw.length<6)throw new Error('Mot de passe : 6 caractères minimum');
+  if(await RELAY.get('xstore/devs/'+FBK(pseudo)))throw new Error('Ce pseudo est déjà pris');const salt=uid()+uid(),h=await pbk(pw,salt);const d={pseudo,salt,h,ts:Date.now()};await RELAY.put('xstore/devs/'+FBK(pseudo),d);S.store.acc={pseudo,since:Date.now()};save();return S.store.acc};
+XN2.login=async(pseudo,pw)=>{if(!XN2.fb()||pseudo.trim().toUpperCase()==='ADMIN')return _login0(pseudo,pw);pseudo=pseudo.trim();const d=await RELAY.get('xstore/devs/'+FBK(pseudo));if(!d)throw new Error('Compte introuvable');
+  if(await pbk(pw,d.salt)!==d.h)throw new Error('Mot de passe incorrect');S.store.acc={pseudo:d.pseudo,since:Date.now()};save();return S.store.acc};
+/* propriétaire d'une app : seul lui (ou l'ADMIN) peut envoyer ses mises à jour */
+XN2.owner=id=>{const a=(S.store.net||[]).find(x=>x.id===id);return a?a.dev:null};
+const vNum=v=>String(v||'0').split(/[.\-]/).map(x=>parseInt(x)||0);const vGt=(a,b)=>{const A=vNum(a),B=vNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)!==(B[i]||0))return (A[i]||0)>(B[i]||0)}return false};
+XN2.submit=async(app,html,shots,scan)=>{const acc=XN2.cur();if(!acc)throw new Error('Connectez-vous d\'abord');
+  if(XN2.banned(app.id))throw new Error('Cette application est bannie du Xstore');
+  const own=XN2.owner(app.id);if(own&&own!==acc.pseudo&&!acc.admin)throw new Error('Cette application appartient à '+own+' : seul son développeur peut la mettre à jour');
+  const cur=(S.store.net||[]).find(x=>x.id===app.id);if(cur&&!vGt(app.ver,cur.ver))throw new Error('La nouvelle version doit être plus grande que '+cur.ver);
+  if(!XN2.fb())return _submit0(app,html,shots,scan);
+  const blob=new Blob([html],{type:'text/html'});if(blob.size>RELAY.MAX)throw new Error('Fichier trop gros (11 Go maximum)');
+  const meta=Object.assign({},app,{dev:acc.pseudo,size:blob.size});await DB.put('kv',{id:'sub_'+app.id+'@'+app.ver,v:html});
+  const htmlB=await RELAY.putBlob(blob,p=>window.islandProg&&islandProg('Envoi · '+app.name,p));
+  await RELAY.put('xstore/subs/'+subKey(app.id,app.ver),{by:acc.pseudo,app:meta,htmlB,shots:shots||[],scan:scan||null,st:'pending',t:Date.now(),upd:!!cur});
+  S.store.subs=S.store.subs.filter(s=>!(s.id===app.id&&s.ver===app.ver));S.store.subs.unshift({id:app.id,ver:app.ver,name:app.name,icon:app.icon,by:acc.pseudo,st:'pending',sentAt:Date.now(),meta,shots,upd:!!cur});save();
+  try{window.islandDone&&islandDone('Demande envoyée')}catch(e){}};
+XN2.decide=async(q,ok,reason)=>{if(!XN2.fb())return _decide0(q,ok,reason);const key=subKey(q.id,q.ver);
+  if(ok){let htmlB=q.htmlB;if(!htmlB){const html=await XN2.qhtml(q);if(!html)throw new Error('Fichier de l\'application introuvable');htmlB=await RELAY.putBlob(new Blob([html],{type:'text/html'}))}
+    const old=await RELAY.get('xstore/apps/'+FBK(q.id)).catch(()=>null);const meta=Object.assign({},q,{htmlB,updated:Date.now()});['scan','sent','upd','src'].forEach(k=>delete meta[k]);
+    await RELAY.put('xstore/apps/'+FBK(q.id),meta);if(old&&old.htmlB&&old.htmlB!==htmlB)RELAY.delBlob(old.htmlB);
+    if(GH.canPub()){try{const html=await XN2.qhtml(q);const base='apps/'+q.id+'/';await GH.put(base+'index.html',b64utf8(html),'Xstore : '+q.name+' v'+q.ver+' (validée)')}catch(e){notch('GitHub : '+e.message,'err',2500)}}}
+  else if(q.htmlB)RELAY.delBlob(q.htmlB);
+  await RELAY.patch('xstore/subs/'+key,{st:ok?'ok':'ko',reason:reason||'',dt:Date.now()});S.store.decided[q.id+'@'+q.ver]=ok?'ok':'ko';S.store.queue=S.store.queue.filter(x=>!(x.id===q.id&&x.ver===q.ver));await XN2._sync(true);save()};
+XN2.html=async a=>{if(!(XN2.fb()&&a.htmlB))return _html0(a);const k='net_'+a.id+'@'+a.ver;const r=await DB.get('kv',k).catch(()=>null);if(r)return r.v;
+  const b=await RELAY.getBlob(a.htmlB,p=>window.islandProg&&islandProg('Téléchargement · '+a.name,p));const t=await b.text();await DB.put('kv',{id:k,v:t}).catch(()=>{});return t};
+/* ---------- outils de l'ADMIN : créer (publication directe), supprimer, bannir ---------- */
+XN2.adminPublish=async(app,html,shots,rep)=>{const acc=XN2.cur();if(!acc||!acc.admin)throw new Error('Réservé à l\'ADMIN');
+  if(XN2.fb()){const htmlB=await RELAY.putBlob(new Blob([html],{type:'text/html'}),p=>window.islandProg&&islandProg('Publication · '+app.name,p));const meta=Object.assign({},app,{dev:app.dev||'ADMIN',htmlB,shots:shots||[],updated:Date.now()});await RELAY.put('xstore/apps/'+FBK(app.id),meta);await XN2._sync(true);return}
+  await DB.put('kv',{id:'q_'+app.id+'@'+app.ver,v:html});await _decide0(Object.assign({},app,{shots:shots||[],by:'ADMIN'}),true,'')};
+XN2.remove=async(a,ban,reason)=>{const acc=XN2.cur();if(!acc||!acc.admin)throw new Error('Réservé à l\'ADMIN');
+  if(XN2.fb()){const cur=await RELAY.get('xstore/apps/'+FBK(a.id)).catch(()=>null);await RELAY.del('xstore/apps/'+FBK(a.id));if(cur&&cur.htmlB)RELAY.delBlob(cur.htmlB);if(ban)await RELAY.put('xstore/bans/'+FBK(a.id),{id:a.id,name:a.name,reason:reason||'',t:Date.now()});await XN2._sync(true);return}
+  S.store.adminCat=(S.store.adminCat||S.store.net.map(x=>{const c=Object.assign({},x);delete c.src;return c})).filter(x=>x.id!==a.id);if(ban){S.store.bans[FBK(a.id)]={id:a.id,name:a.name,reason:reason||'',t:Date.now()}}
+  await _post0({t:'cat',apps:S.store.adminCat,devs:S.store.devs,bans:S.store.bans});S.store.adminCatT=Date.now();S.store.net=S.store.adminCat.map(x=>Object.assign({},x,{src:'net'}));save()};
+XN2.unban=async id=>{if(XN2.fb()){await RELAY.del('xstore/bans/'+FBK(id));await XN2._sync(true);return}delete S.store.bans[FBK(id)];await _post0({t:'cat',apps:S.store.adminCat||[],devs:S.store.devs,bans:S.store.bans});save()};
+/* passage au serveur : synchronisation en direct pour l'ADMIN */
+setInterval(()=>{if(XN2.fb()&&!document.hidden)XN2.sync(true)},120e3);
 
 const _root=$('#app');const _api=RUN.xstore(_root);
 addEventListener('popstate',()=>{});addEventListener('hashchange',()=>{const m=location.hash.match(/^#app-([\w\-]+)/);if(m)location.reload()});addEventListener('keydown',e=>{if(e.key==='Escape')_api.back()});
