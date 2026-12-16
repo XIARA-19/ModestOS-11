@@ -1194,7 +1194,7 @@ body.bootlocked #notch,body.bootlocked #gbar,body.bootlocked #gtop{display:none!
 #xgt .btn{width:min(88vw,420px);flex:none;height:50px}
 .xg2g .rl{flex:1;min-width:0}
 /* en-tête des pages : transparent, verre seulement après défilement (plus de bande noire) */
-.av>.avc>.ah{position:sticky;top:calc(env(safe-area-inset-top) + 34px);z-index:8;margin:0 -16px 6px;padding:4px 16px;background:transparent;transition:background .25s,box-shadow .25s}
+.av>.avc>.ah{position:sticky;top:0;z-index:8;margin:0 -16px 6px;padding:4px 16px;background:transparent;transition:background .25s,box-shadow .25s}
 .av.sc>.avc>.ah:has(.bk){background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border-radius:0 0 20px 20px}
 .av>.avc>.ah .bk{min-height:40px}
 /* Xstore : comptes, validation, test */
@@ -1277,9 +1277,6 @@ body.bootlocked #notch,body.bootlocked #gbar,body.bootlocked #gtop{display:none!
 .xqlist+.gf,.xqlist~.gf{margin-top:16px!important}
 /* ===== étape 12 : plein écran PC/tablette, dock automatique ===== */
 body.desk .appwin.max{border-radius:0;box-shadow:none}
-body.desk .appwin.max>.wbar{transform:translateY(-100%);opacity:0;transition:transform .25s var(--spring),opacity .2s;z-index:6}
-body.desk .appwin.max.wbshow>.wbar{transform:none;opacity:1}
-body.desk .appwin.max>.wc{top:0}
 body.dockauto #s-home>.dock{transition:transform .38s var(--spring),opacity .25s!important}
 body.dockauto:not(.dockpeek) #s-home>.dock{opacity:0!important;pointer-events:none!important;transform:translateX(-50%) translateY(calc(100% + 30px))!important}
 body.dockauto.dockpeek #s-home>.dock{opacity:1!important;pointer-events:auto!important;transform:translateX(-50%)!important;z-index:99960!important}
@@ -1308,6 +1305,319 @@ textarea.rsin{min-height:70px;resize:vertical;font:inherit}
 .x19u b{font-size:14.5px}.x19u small{grid-column:1;opacity:.65;font-size:12px}.x19u span{grid-column:1;font-size:11.5px;opacity:.55}.x19u em{grid-column:2;grid-row:1/4;align-self:center;font-style:normal;font-size:11.5px;opacity:.75;display:flex;align-items:center;gap:5px}
 .x19u em i.on{width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 8px #34c759}
 .xadmnew{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--acc)!important;height:50px;flex-shrink:0}.xadmnew svg{width:20px;height:20px;flex:none}
+/* multitâche PC */
+#dtask{position:fixed;inset:0;z-index:99950;display:flex;flex-direction:column;opacity:0;transition:opacity .25s}#dtask.on{opacity:1}
+.dtbg{position:absolute;inset:0;background:rgba(6,10,12,.55);backdrop-filter:blur(28px) saturate(1.3);-webkit-backdrop-filter:blur(28px) saturate(1.3)}
+.dthd{position:relative;display:flex;align-items:center;gap:14px;padding:50px 48px 10px;color:#fff}.dthd b{font-size:26px}.dthd small{opacity:.65;font-size:14px}
+.dthd button{height:40px;border-radius:20px;padding:0 16px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;display:grid;place-items:center}.dtx{width:40px;padding:0!important}.dthd svg{width:18px;height:18px}
+.dtg{position:relative;flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding:20px 48px;overflow-y:auto;align-content:start}
+.dtc{cursor:pointer;animation:dtIn .45s var(--spring) both;animation-delay:calc(var(--i)*40ms)}@keyframes dtIn{from{opacity:0;transform:translateY(30px) scale(.92)}}
+.dtp{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1);transition:transform .3s var(--spring),box-shadow .3s}
+.dtc:hover .dtp{transform:translateY(-6px) scale(1.02);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px var(--acc)}.dtc.min .dtp{opacity:.75}
+.dtv{position:absolute;inset:0;overflow:hidden}.dtbig{position:absolute;inset:0;display:grid;place-items:center;--ics:88px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.12),transparent 70%)}
+.dtb{display:flex;align-items:center;gap:10px;color:#fff;padding:12px 4px 0;--ics:26px}.dtb b{font-size:15px;flex:1}.dtb em{font-style:normal;font-size:12px;opacity:.6}
+.dtb button{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}.dtc:hover .dtb button{opacity:1}.dtb button:hover{background:#ff3b30}.dtb svg{width:15px;height:15px}
+.dtempty{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.7);padding:80px 0;font-size:17px}
+.dtapps{position:relative;display:flex;justify-content:center;gap:12px;padding:16px;margin:0 auto 26px;border-radius:26px;background:rgba(255,255,255,.1);--ics:48px}
+.dtapps button{border-radius:14px;transition:transform .25s var(--spring)}.dtapps button:hover{transform:translateY(-6px) scale(1.1)}
+/* ===== clavier modestOS (étape 13) : tailles réglables + thèmes ===== */
+#xkb{left:calc((100% - var(--xkW,100%)) / 2);right:auto;width:var(--xkW,100%);border-radius:var(--xkR,12px) var(--xkR,12px) 0 0;padding:2px calc(var(--xkG,5px) / 2 + 2px) calc(env(safe-area-inset-bottom) + var(--xkP,6px));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.xkS{height:var(--xkS,40px);overflow:hidden;transition:height .2s}
+.xkr{gap:var(--xkG,5px);padding:calc(var(--xkG,5px) / 2 + 1px) 0}.xkr.r2{padding-left:4.5%;padding-right:4.5%}
+.xkr button{height:var(--xkH,46px);font-size:var(--xkF,21px);border-radius:var(--xkR,12px);max-width:none;box-shadow:0 1.5px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);transition:background .08s,transform .08s}
+.xkr button.dn{transform:scale(.94)}
+.xkr button.fn,.xkr button.go,.xkr button.sp,.xkr button.w2{font-size:calc(var(--xkF,21px) * .7)}
+.xkr.nr button{height:calc(var(--xkH,46px) * .82);font-size:calc(var(--xkF,21px) * .85);background:transparent!important;box-shadow:none!important;opacity:.85}
+.xke button{height:calc(var(--xkH,46px) * .9)}
+body[data-xkth="mint"] #xkb{background:linear-gradient(180deg,rgba(16,30,28,.96),rgba(8,16,15,.98))}
+body[data-xkth="mint"] .xkr button{background:linear-gradient(180deg,#2c3b38,#243230);color:#eafff8}body[data-xkth="mint"] .xkr button.fn{background:#1a2624}
+body[data-xkth="night"] #xkb{background:#050607}body[data-xkth="night"] .xkr button{background:#1b1d20;color:#fff}body[data-xkth="night"] .xkr button.fn{background:#111214}body[data-xkth="night"] .xkr button.go{background:#0A59F7;color:#fff}body[data-xkth="night"] .xkr button.dn{background:#0A59F7;color:#fff}
+body[data-xkth="light"] #xkb{background:#dfe4ea}body[data-xkth="light"] .xkr button{background:#fff;color:#111}body[data-xkth="light"] .xkr button.fn{background:#b8c0ca;color:#111}body[data-xkth="light"] .xkS button[data-w]{color:#111}body[data-xkth="light"] .xkr button.sp{color:#7a8590}
+body[data-xkth="glass"] #xkb{background:rgba(255,255,255,.12);backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8)}body[data-xkth="glass"] .xkr button{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}body[data-xkth="glass"] .xkr button.fn{background:rgba(255,255,255,.08)}
+body[data-xkth="violet"] #xkb{background:linear-gradient(180deg,#1c1530,#120d20)}body[data-xkth="violet"] .xkr button{background:#2d2448;color:#f3eeff}body[data-xkth="violet"] .xkr button.fn{background:#211a36}body[data-xkth="violet"] .xkr button.go,body[data-xkth="violet"] .xkr button.dn{background:linear-gradient(135deg,#b38bff,#7a4dff);color:#fff}
+/* page réglages clavier */
+.kbtest{width:100%;height:50px;border-radius:16px;border:2px dashed rgba(127,127,127,.35);background:rgba(127,127,127,.08);color:var(--tx);padding:0 14px;font-size:15px;margin-bottom:6px}
+.kbg{padding:4px 14px}.kbc{padding:12px 0;border-bottom:1px solid rgba(127,127,127,.12)}.kbc:last-child{border:0}
+.kbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.kbl b{font-size:15px;font-weight:600}.kbl span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.kbl .kbv{font-style:normal;font-size:17px;font-weight:700;color:var(--acc)}
+.kbs{display:flex;align-items:center;gap:10px}.kbs input{flex:1;accent-color:var(--acc)}.kbs button{width:40px;height:40px;border-radius:12px;background:rgba(127,127,127,.15);color:var(--tx);font-size:22px;font-weight:600;display:grid;place-items:center;touch-action:none;user-select:none}.kbs button:active{background:var(--acc);color:#fff;transform:scale(.92)}
+.kbth{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.kbth button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:var(--tx);padding:8px;border-radius:16px;border:2px solid transparent}.kbth button.on{border-color:var(--acc)}
+.kbth i{width:70px;height:46px;border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:8px 6px;align-content:end}.kbth i span{height:12px;border-radius:3px}
+.t-mint{background:#0e1a18}.t-mint span{background:#2c3b38}.t-night{background:#050607}.t-night span{background:#1b1d20}.t-light{background:#dfe4ea}.t-light span{background:#fff}.t-glass{background:linear-gradient(135deg,#3a6,#26a)}.t-glass span{background:rgba(255,255,255,.35)}.t-violet{background:#1c1530}.t-violet span{background:#2d2448}
+/* icônes et dock */
+.dkprev{display:flex;justify-content:center;margin-bottom:14px}.dkpw{width:230px;padding:18px 14px 12px;border-radius:28px;background:var(--wall) center/cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.dkpg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-items:center;margin-bottom:18px}.dkpg span,.dkpd span{--ics:38px}.dkpd{display:flex;justify-content:space-around;padding:8px;border-radius:20px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.dkl{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;touch-action:none}
+.dki{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:18px;background:var(--card);--ics:38px;transition:transform .2s var(--spring),box-shadow .2s;user-select:none}
+.dki.drag{transition:none;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.35);background:var(--card2)}
+.dki b{flex:1;font-size:15px}.dkh{color:var(--mut);cursor:grab;display:grid;place-items:center;padding:6px}.dkh svg{width:20px;height:20px}
+.dki button{width:30px;height:30px;border-radius:50%;background:rgba(255,59,48,.15);color:#ff3b30;display:grid;place-items:center}.dki button svg{width:16px;height:16px}
+.dka{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px}.dka button{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--tx);--ics:46px}.dka small{font-size:11px;text-align:center;line-height:1.15}
+/* atelier de widgets */
+#wstudio{position:fixed;inset:0;z-index:99940;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}#wstudio.on{opacity:1}
+.wsbg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(10,89,247,.35),rgba(0,0,0,.75) 60%);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+.wsw{position:relative;width:100%;max-width:640px;height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 44px) 18px calc(env(safe-area-inset-bottom) + var(--navH,16px) + 18px);color:#fff;transform:translateY(40px);transition:transform .45s var(--spring)}
+#wstudio.on .wsw{transform:none}
+.wshd{display:flex;align-items:center;gap:12px}.wshd b{display:block;font-size:22px}.wshd small{opacity:.65;font-size:13px}
+.wsx{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.wsx svg{width:22px;height:22px}
+.wscat{display:flex;gap:8px;margin:16px 0 6px}.wscat button{flex:1;height:38px;border-radius:12px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);font-size:14px;font-weight:600;transition:.25s}.wscat button.on{background:#fff;color:#000}
+.wsstage{position:relative;flex:1;min-height:200px;display:grid;place-items:center;perspective:900px;touch-action:pan-y}
+.wsglow{position:absolute;width:70%;height:50%;border-radius:50%;background:radial-gradient(closest-side,rgba(94,242,200,.35),transparent);filter:blur(20px);animation:wsG 4s ease-in-out infinite}@keyframes wsG{50%{transform:scale(1.15);opacity:.7}}
+.wspv{position:relative;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}.wspv .wdg{position:relative!important;left:auto!important;top:auto!important;pointer-events:none}
+.wsinfo{text-align:center;margin-bottom:12px}.wsinfo b{display:block;font-size:20px}.wsinfo small{opacity:.7;font-size:13.5px}
+.wsrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wsseg{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.08)}.wsseg button{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;color:#fff;font-size:13.5px;opacity:.7}.wsseg button.on{background:rgba(255,255,255,.2);opacity:1}
+.szi{display:inline-block;height:14px;border-radius:3px;border:2px solid currentColor}.szi.s2x2{width:14px}.szi.s4x2{width:26px}
+.wspg{display:flex;align-items:center;gap:6px;font-size:13.5px}.wspg button{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:18px}.wspg button:disabled{opacity:.3}
+.wsrail{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x mandatory}.wsrail::-webkit-scrollbar{display:none}
+.wsrail button{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:18px;color:#fff;border:2px solid transparent;transition:.25s}.wsrail button.on{border-color:#5ef2c8;background:rgba(94,242,200,.1)}
+.wsmini{display:block;width:86px;height:86px;position:relative;pointer-events:none}.wsmini .wdg{position:relative!important;left:auto!important;top:auto!important}.wsrail small{font-size:11.5px;opacity:.85}
+.wsadd{width:100%;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;background:linear-gradient(135deg,#5ef2c8,#0A59F7);color:#00140f;font-weight:700}.wsadd svg{width:20px;height:20px}
+/* feux d'artifice dans l'écran de la calculatrice */
+.cxd{overflow:hidden;border-radius:24px}#fwk.fwin{position:absolute;inset:0;width:100%;height:100%;z-index:3;border-radius:24px;background:#000;cursor:pointer}
+/* calculatrice sur grand écran : touches à gauche, résultat à droite */
+.cx.wide{display:grid;grid-template-columns:minmax(330px,44%) 1fr;grid-template-rows:auto auto 1fr;column-gap:26px;padding:24px 28px 24px}
+.cx.wide .cxtop{grid-column:1/-1}.cx.wide .cxs{grid-column:1;grid-row:2}.cx.wide .cxk{grid-column:1;grid-row:3;align-content:end}
+.cx.wide .cxd{grid-column:2;grid-row:2/4;justify-content:center;align-items:flex-end;background:linear-gradient(160deg,rgba(127,255,212,.07),rgba(127,255,212,.02));border:1px solid rgba(127,255,212,.12);padding:30px 34px;min-height:0}
+.cx.wide .cxr{font-size:96px}.cx.wide .cxx{font-size:30px}
+.cx.wide .cxk button{max-height:72px}
+/* cœurs Mimine + Giuliano */
+#hrt{position:fixed;inset:0;z-index:99998;pointer-events:auto;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);background:rgba(40,0,15,0);transition:backdrop-filter 1s,-webkit-backdrop-filter 1s,background 1s}
+#hrt.on{backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);background:rgba(60,0,25,.35)}
+#hrt canvas{position:absolute;inset:0;width:100%;height:100%}
+.hrtx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#fff;transition:transform 1s cubic-bezier(.2,1.4,.4,1) .3s,opacity .8s .3s;width:90%}
+#hrt.on .hrtx{transform:translate(-50%,-50%);opacity:1}#hrt.out .hrtx{transform:translate(-50%,-50%) scale(1.15);opacity:0;transition:transform 1s,opacity .8s}
+.hrtx b{font-size:clamp(30px,9vw,64px);font-weight:800;font-family:Outfit,"HarmonyOS Sans",sans-serif;text-shadow:0 0 24px #ff2d55,0 0 60px rgba(255,107,154,.8);animation:hrtB 1.6s ease-in-out infinite}
+.hrtx b small{font-size:.42em;font-weight:600;opacity:.9}.hrtx i{font-style:normal;font-size:clamp(34px,10vw,70px);color:#ffb3c7;text-shadow:0 0 20px #ff2d55;animation:hrtB 1.6s ease-in-out infinite .3s}
+@keyframes hrtB{50%{transform:scale(1.07)}}
+/* optimiseur de stockage */
+.opth{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}
+.opr{position:relative;width:170px;height:170px;margin:4px 0 8px}.opr svg{width:100%;height:100%;transform:rotate(-90deg)}.opr circle{fill:none;stroke-width:10;stroke-linecap:round}.opr .bg{stroke:rgba(127,127,127,.15)}
+.opr .fg{stroke:url(#x);stroke:#2ee6a6;stroke-dasharray:326;transition:stroke-dashoffset .6s var(--spring)}.opr.scan svg{animation:spin 1.6s linear infinite}
+.opr>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.opr b{font-size:28px;font-weight:700}.opr small{color:var(--mut);font-size:13px}
+.optlv{margin-bottom:12px}.optl{display:flex;flex-direction:column;gap:8px}
+.optc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--card)}.optc.off{opacity:.55}.optc>div{flex:1;min-width:0}.optc b{display:block;font-size:15.5px}.optc small{font-size:12.5px;color:var(--mut);line-height:1.35}
+.opti{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}.opti svg{width:21px;height:21px}
+.opbar{height:6px;margin-top:12px;opacity:0;transition:opacity .3s}.opbar.on{opacity:1}
+.optdone{margin-top:6px;display:flex;align-items:center;gap:6px;color:#34c759;font-weight:700;animation:stIn .5s var(--spring)}.optdone svg{width:20px;height:20px}
+/* ===== XCode ===== */
+.xc{position:absolute;inset:0;background:#0d1117;color:#e6edf3;display:flex;flex-direction:column;overflow:hidden}
+.xc>.xch,.xc>.xcqa,.xc>.gl,.xc>.xcpl,.xc>.empty{margin-left:16px;margin-right:16px}
+.xch{padding-top:calc(env(safe-area-inset-top) + 50px)}.xcbrand{display:flex;align-items:center;gap:14px;margin-bottom:18px}.xcbrand b{display:block;font-size:28px}.xcbrand small{color:#8b949e}
+.xclogo{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font:800 22px ui-monospace,Menlo,monospace;color:#fff;background:linear-gradient(140deg,#1f6feb,#8957e5);box-shadow:0 10px 30px rgba(31,111,235,.35)}
+.xcqa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}.xcqa button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:20px;background:#161b22;border:1px solid #30363d;color:#e6edf3;text-align:left}
+.xcqa button svg{width:24px;height:24px;color:#58a6ff}.xcqa b{font-size:13.5px;line-height:1.25}.xcqa button:first-child{background:linear-gradient(140deg,#1f6feb,#388bfd);border:0}.xcqa button:first-child svg{color:#fff}
+.xc .gl{color:#8b949e}.xcpl{display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding-bottom:calc(env(safe-area-inset-bottom) + var(--navH) + 20px)}
+.xcp{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#161b22;border:1px solid #30363d;color:#e6edf3;text-align:left}.xcp>div{flex:1;min-width:0}.xcp b{display:block;font-size:15.5px}.xcp small{color:#8b949e;font-size:12.5px}.xcp em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:8px;background:rgba(63,185,80,.15);color:#3fb950}
+.xcpi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;background:linear-gradient(140deg,#8957e5,#1f6feb) center/cover;color:#fff;flex:none}.xcpi.big{width:64px;height:64px;border-radius:19px;font-size:28px}
+.xce{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 38px)}
+.xcbar{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid #21262d}.xcbar .sp{flex:1}
+.xcib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#c9d1d9}.xcib:active{background:#21262d}.xcib svg{width:20px;height:20px}
+.xcname{text-align:left;color:#e6edf3;min-width:0}.xcname b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}.xcname small{font-size:11.5px;color:#8b949e;display:flex;align-items:center;gap:6px}
+.xcdirty{width:7px;height:7px;border-radius:50%;background:#d29922;opacity:0;transition:opacity .2s}.xcdirty.on{opacity:1}
+.xcrun,.xcbuild{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;font-size:13.5px;font-weight:600;color:#fff}.xcrun{background:#238636}.xcbuild{background:#8957e5}.xcrun svg,.xcbuild svg{width:16px;height:16px}
+.xctabs{display:flex;gap:2px;overflow-x:auto;background:#010409;scrollbar-width:none;flex:none}.xctabs::-webkit-scrollbar{display:none}
+.xctabs button{flex:none;display:flex;align-items:center;gap:7px;padding:9px 14px;font:12.5px ui-monospace,Menlo,monospace;color:#8b949e;border-top:2px solid transparent;background:#0d1117}.xctabs button.on{color:#e6edf3;border-top-color:#f78166;background:#161b22}
+.xctabs i{width:9px;height:9px;border-radius:2px;background:#8b949e}.l-html i{background:#e34c26}.l-css i{background:#563d7c}.l-js i{background:#f1e05a}.l-bin i{background:#3fb950}
+.xcadd{color:#58a6ff!important;font-size:18px!important;padding:6px 14px!important}
+.xcbody{flex:1;position:relative;min-height:0}
+.xced{position:absolute;inset:0;display:flex;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.xcln{width:42px;flex:none;padding:10px 8px 40px 0;text-align:right;color:#484f58;background:#0d1117;white-space:pre;overflow:hidden;user-select:none;border-right:1px solid #21262d}
+.xcwrap{position:relative;flex:1;min-width:0}
+.xchl,.xcwrap textarea{position:absolute;inset:0;margin:0;padding:10px 12px 40px;font:inherit;white-space:pre;overflow:auto;tab-size:2;letter-spacing:0;word-spacing:0}
+.xchl{color:#e6edf3;pointer-events:none;scrollbar-width:none}.xchl::-webkit-scrollbar{display:none}
+.xcwrap textarea{color:transparent;caret-color:#58a6ff;background:transparent;border:0;outline:0;resize:none;-webkit-text-fill-color:transparent}
+.xchl i{font-style:normal}.xchl .k{color:#ff7b72}.xchl .s{color:#a5d6ff}.xchl .c{color:#8b949e;font-style:italic}.xchl .a{color:#d2a8ff}.xchl .n{color:#79c0ff}
+.xcbin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8b949e}.xcbin img{max-width:70%;max-height:60%;border-radius:12px;background:repeating-conic-gradient(#222 0 25%,#333 0 50%) 0 0/16px 16px}
+.xckeys{display:flex;gap:4px;padding:6px 8px;overflow-x:auto;background:#010409;border-top:1px solid #21262d;scrollbar-width:none;flex:none}.xckeys button{flex:none;min-width:38px;height:34px;border-radius:9px;background:#21262d;color:#e6edf3;font:15px ui-monospace,Menlo,monospace}
+.xcfoot{display:flex;align-items:center;gap:14px;padding:6px 12px calc(env(safe-area-inset-bottom) + var(--navH) + 8px);font-size:12px;color:#8b949e;background:#010409;flex:none}.xcfoot button{display:flex;align-items:center;gap:4px;color:#c9d1d9;font-size:12.5px}.xcfoot svg{width:16px;height:16px}.xcfoot span:last-child{margin-left:auto}
+body.kbd .xckeys{position:relative;z-index:3}
+.xcrunw{position:absolute;inset:0;z-index:20;background:#010409;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 38px);animation:stIn .35s var(--spring)}
+.xcrb{display:flex;align-items:center;gap:8px;padding:6px 10px}.xcrb b{font-size:15px}.xcrb .sp{flex:1}.xcdv{transform:scale(.88)}
+.xcpv{flex:1;display:flex;justify-content:center;padding:6px 10px;min-height:0}.xcpv iframe{width:100%;max-width:420px;height:100%;border:0;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #30363d;transition:max-width .35s var(--spring)}
+.xcpv[data-v="tab"] iframe{max-width:820px}.xcpv[data-v="full"] iframe{max-width:none;border-radius:0}
+.xccon{height:28%;min-height:110px;display:flex;flex-direction:column;border-top:1px solid #30363d;background:#0d1117;padding-bottom:calc(env(safe-area-inset-bottom) + var(--navH))}.xccon.err .xcch b{color:#f85149}
+.xcch{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:12.5px;color:#8b949e}.xcch span{padding:1px 7px;border-radius:8px;background:#21262d}.xcch button{margin-left:auto;color:#58a6ff;font-size:12.5px}
+.xccl{flex:1;overflow-y:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:0 12px 8px}.xccl .lg{padding:3px 0;border-bottom:1px solid #161b22;white-space:pre-wrap;word-break:break-word}.xccl .warn{color:#d29922}.xccl .error{color:#f85149}
+.xctpl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.xctpl button{padding:12px 10px;border-radius:16px;background:rgba(127,127,127,.1);color:var(--tx);text-align:left;border:2px solid transparent}.xctpl button.on{border-color:var(--acc)}.xctpl b{display:block;font-size:14px}.xctpl small{font-size:11px;color:var(--mut)}
+.xcbuildh{display:flex;align-items:center;gap:14px;margin-bottom:6px}.xcbuildh b{display:block;font-size:19px}.xcbuildh small{color:var(--mut)}
+.xcicp{display:flex;gap:8px;overflow-x:auto}.xcicp button{width:56px;height:56px;border-radius:16px;background:rgba(127,127,127,.12);color:var(--tx);font-size:12px;border:2px solid transparent;flex:none;overflow:hidden}.xcicp button.on{border-color:var(--acc)}.xcicp img{width:100%;height:100%;object-fit:cover}
+.xcsteps{display:flex;flex-direction:column;gap:4px;margin:12px 0 4px;font-size:13.5px}.xcsteps div{display:flex;align-items:center;gap:8px}.xcsteps div::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.xcsteps .cur::before{border-color:var(--acc);border-right-color:transparent;animation:spin .7s linear infinite}.xcsteps .ok::before{background:#34c759;border-color:#34c759}.xcsteps .ko{color:var(--err)}.xcsteps .ko::before{background:var(--err);border-color:var(--err)}
+@media (min-width:900px){.xcqa{max-width:760px}.xc>.xch,.xc>.xcqa,.xc>.gl,.xc>.xcpl{margin-left:auto;margin-right:auto;width:min(760px,calc(100% - 32px))}}
+.wsadd{flex:none!important;height:54px!important;min-height:54px}.wsrail{flex:none}.wsinfo,.wsrow,.wscat{flex:none}
+/* plein écran complet PC */
+body.desk .appwin.fullc{z-index:99930!important;border-radius:0!important;box-shadow:none!important}
+body.desk .appwin.fullc>.wbar{position:absolute;left:0;right:0;top:0;transform:translateY(-100%);transition:transform .25s var(--spring);z-index:8}
+body.desk .appwin.fullc.wbshow>.wbar{transform:none}
+body.desk .appwin.fullc>.wc{top:0!important;height:100%!important}
+body.appfull #notch{z-index:99940}
+body.appfull.dockauto:not(.dockpeek) #s-home>.dock{display:none}
+/* pop-ups d'autorisation */
+#pflow{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:20px}
+.pfbg{position:absolute;inset:0;background:rgba(0,0,0,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:all .35s}
+#pflow.on .pfbg{background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#pflow.out .pfbg{background:rgba(0,0,0,0)}
+.pfc{position:relative;width:min(380px,100%);display:grid}
+.pfk{grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 22px 18px;border-radius:32px;background:var(--card2,#1e1f24);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:pfIn .45s cubic-bezier(.2,1.3,.4,1) both}
+.pfk.gone{animation:pfOut .3s ease forwards}#pflow.out .pfk{animation:pfOut .3s ease forwards}
+@keyframes pfIn{from{opacity:0;transform:translateY(40px) scale(.9)}}@keyframes pfOut{to{opacity:0;transform:translateY(-30px) scale(.94)}}
+.pfic{width:72px;height:72px;border-radius:22px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pft{font-size:19px;line-height:1.3;margin:4px 0 6px}.pfs{color:var(--mut);font-size:14px;line-height:1.45;margin:0 0 14px}
+.pfsum{width:100%;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;text-align:left}.pfsum>div{display:grid;grid-template-columns:10px 1fr;column-gap:10px;padding:9px 12px;border-radius:14px;background:rgba(127,127,127,.1)}
+.pfsum i{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--pc);align-self:center;box-shadow:0 0 10px var(--pc)}.pfsum b{font-size:14px}.pfsum small{font-size:12px;color:var(--mut)}
+.pfstep{display:flex;gap:5px;margin-bottom:16px}.pfstep i{width:18px;height:4px;border-radius:2px;background:rgba(127,127,127,.3);transition:.3s}.pfstep i.d{background:var(--acc)}.pfstep i.c{width:30px;background:var(--acc)}
+.pfpi{width:78px;height:78px;border-radius:26px;display:grid;place-items:center;color:#fff;background:var(--pc);box-shadow:0 12px 30px color-mix(in srgb,var(--pc) 45%,transparent);animation:pfPop .6s cubic-bezier(.2,1.6,.4,1) .1s both}.pfpi svg{width:38px;height:38px}
+@keyframes pfPop{from{transform:scale(.4) rotate(-20deg);opacity:0}}
+.pfcat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 2px}
+.pfb{display:flex;gap:10px;width:100%}.pfb.v{flex-direction:column}.pfb button{flex:1;height:50px;border-radius:16px;font-size:16px;font-weight:600;background:rgba(127,127,127,.14);color:var(--tx);transition:transform .15s}.pfb button:active{transform:scale(.96)}.pfb button.pri{background:var(--acc);color:#fff}
+.pfdone{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#34c759;color:#fff;animation:pfPop .6s cubic-bezier(.2,1.6,.4,1) both}.pfdone svg{width:40px;height:40px}
+/* catégories d'autorisations */
+.xpcats{display:flex;flex-direction:column;gap:8px}
+.xpc{border-radius:18px;background:rgba(127,127,127,.07);overflow:hidden}.xpc summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}.xpc summary::-webkit-details-marker{display:none}
+.xpcd{width:12px;height:12px;border-radius:4px;background:var(--pc);box-shadow:0 0 10px var(--pc)}.xpc summary b{flex:1;font-size:15px}.xpc summary em{font-style:normal;font-size:12px;color:var(--pc);font-weight:600}
+.xpc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .25s;margin-right:4px}.xpc[open] summary::after{transform:rotate(-135deg)}
+.xpc .xperm{padding:0 10px 10px}.xpc .xperm button.on{box-shadow:inset 0 0 0 1.5px var(--pc);background:color-mix(in srgb,var(--pc) 13%,transparent)}.xpc .xperm button.on span{background:var(--pc)}.xpc .xperm button.on i{border-color:var(--pc);background-color:var(--pc)}
+/* choix de l'assistant */
+#aipk{position:fixed;inset:0;z-index:99960;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}#aipk.on{opacity:1}
+.aibg{position:absolute;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.aiw{position:relative;width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:30px 30px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + var(--navH,16px) + 16px);transform:translateY(40px);transition:transform .4s var(--spring)}#aipk.on .aiw{transform:none}
+.aihd{display:flex;align-items:center;gap:12px;margin-bottom:14px}.aihd b{display:block;font-size:21px}.aihd small{color:var(--mut);font-size:13px}.aix{width:40px;height:40px;border-radius:50%;background:rgba(127,127,127,.15);color:var(--tx);display:grid;place-items:center}.aix svg{width:18px;height:18px}
+.aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.aigrid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:18px;background:var(--card);color:var(--tx);border:2px solid transparent;transition:.2s}
+.aigrid button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}.aigrid span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:800;font-size:19px}.aigrid b{font-size:12.5px;line-height:1.2;text-align:center}.aigrid small{font-size:10.5px;color:var(--mut);text-align:center}
+/* compte : boutons développeur / vidéo */
+.xaccb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}.xaccb button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:18px;background:var(--card);color:var(--tx);text-align:left}
+.xaccb svg{width:22px;height:22px;color:var(--acc)}.xaccb b{font-size:14px}.xaccb small{font-size:11.5px;color:var(--mut)}.xaccb button:only-child{grid-column:1/-1}
+/* vidéos XIARA */
+.xvhero{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;margin-bottom:12px;background:linear-gradient(135deg,#1b0f2e,#0b2a3a);color:#fff;flex-shrink:0}
+.xvhero b{display:block;font-size:17px}.xvhero small{opacity:.75;font-size:12.5px}
+.xvlogo{font:900 15px/1 Outfit,system-ui;letter-spacing:.14em;padding:12px 10px;border-radius:14px;background:linear-gradient(135deg,#b38bff,#5ef2c8);color:#0b0d12}
+.xvpub{width:100%;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0}.xvpub svg{width:20px;height:20px}
+.xvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.xvc{cursor:pointer;animation:stIn .45s var(--spring) both;animation-delay:calc(var(--i)*50ms)}
+.xvt{position:relative;aspect-ratio:16/9;border-radius:18px;background:#111 center/cover;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.xvplay{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;transition:transform .25s var(--spring)}.xvc:hover .xvplay{transform:scale(1.12)}.xvplay svg{width:24px;height:24px;margin-left:3px}
+.xvt em{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:600;padding:3px 7px;border-radius:7px;background:rgba(0,0,0,.65);color:#fff}
+.xvexp{position:absolute;left:8px;top:8px;font-style:normal;font-size:11px;padding:3px 8px;border-radius:8px;background:#ff9f0a;color:#000;font-weight:700}
+.xvi{display:flex;gap:10px;align-items:flex-start;padding:10px 2px 0}.xvi>div{flex:1;min-width:0}.xvi b{display:block;font-size:15px;line-height:1.3}.xvi small{font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:4px}
+.xvav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font:900 14px Outfit,system-ui;background:linear-gradient(135deg,#b38bff,#5ef2c8);color:#0b0d12}
+.xvok{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#0A59F7;color:#fff;font-style:normal}.xvok svg{width:9px;height:9px;stroke-width:4}
+.xvdel{width:32px;height:32px;border-radius:50%;background:rgba(255,59,48,.14);color:#ff3b30;display:grid;place-items:center}.xvdel svg{width:16px;height:16px}
+.xvp{position:fixed;inset:0;z-index:99965;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}.xvp.on{opacity:1}
+.xvpbg{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(16px)}
+.xvpw{position:relative;width:min(960px,100%);padding:0 14px;color:#fff;transform:scale(.94);transition:transform .35s var(--spring)}.xvp.on .xvpw{transform:none}
+.xvpv{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9}.xvpv video{width:100%;height:100%;display:block;background:#000}
+.xvna{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px}.xvna svg{width:40px;height:40px;opacity:.6}.xvna small{opacity:.7;max-width:320px}
+.xvpi{display:flex;align-items:center;gap:12px;padding:14px 2px 6px}.xvpi>div{flex:1}.xvpi b{display:block;font-size:18px}.xvpi small{opacity:.7;font-size:13px;display:flex;align-items:center;gap:4px}
+.xvx{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.xvx svg{width:18px;height:18px}.xvpw p{opacity:.8;font-size:14px;line-height:1.5;margin:4px 2px}
+.xvdrop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:16/9;border-radius:20px;border:2px dashed rgba(127,127,127,.4);background:rgba(127,127,127,.08) center/cover;color:var(--tx);margin-bottom:12px;cursor:pointer;text-align:center;padding:10px}
+.xvdrop svg{width:34px;height:34px;color:var(--acc)}.xvdrop small{color:var(--mut);font-size:12px}.xvdrop.has{border-style:solid;color:#fff;text-shadow:0 1px 6px #000}.xvdrop.has svg,.xvdrop.has small{color:#fff}
+/* espace développeur */
+#xdev{position:fixed;inset:0;z-index:99962;background:var(--bg);color:var(--tx);opacity:0;transform:translateY(30px);transition:opacity .25s,transform .35s var(--spring)}#xdev.on{opacity:1;transform:none}
+.xdw{height:100%;display:flex;flex-direction:column;max-width:820px;margin:0 auto}
+.xdhd{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 44px) 16px 8px}.xdhd b{display:block;font-size:22px}.xdhd small{color:var(--mut);font-size:13px}
+.xdx{width:42px;height:42px;border-radius:14px;background:rgba(127,127,127,.14);color:var(--tx);display:grid;place-items:center}.xdx svg{width:22px;height:22px}
+.xdnav{display:flex;gap:6px;padding:6px 16px 10px;overflow-x:auto;scrollbar-width:none;flex:none}.xdnav button{flex:none;padding:8px 14px;border-radius:12px;background:var(--card);color:var(--tx);font-size:13.5px;font-weight:600}
+.xdbody{flex:1;overflow-y:auto;padding:0 16px calc(env(safe-area-inset-bottom) + var(--navH,16px) + 30px);scroll-behavior:smooth}
+.xdbody section{padding:14px 0 18px;border-bottom:1px solid rgba(127,127,127,.15)}.xdbody h2{font-size:21px;margin:4px 0 8px}.xdbody p{font-size:14.5px;line-height:1.55;color:var(--tx);opacity:.92}
+.xdbody code{font:12.5px ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:6px;background:rgba(127,127,127,.15)}
+.xdl{padding-left:20px;font-size:14.5px;line-height:1.6}.xdl li{margin:4px 0}
+.xdcode{position:relative;margin:10px 0}.xdcode pre{margin:0;padding:14px 14px 14px;border-radius:14px;background:#0d1117;color:#e6edf3;font:12.5px/1.55 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre}
+.xdcode button{position:absolute;top:8px;right:8px;padding:5px 10px;border-radius:9px;background:#21262d;color:#c9d1d9;font-size:12px}
+.xdcat{margin:12px 0;padding:12px;border-radius:18px;background:var(--card)}.xdcat h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}.xdcat h3 i{width:12px;height:12px;border-radius:4px;background:var(--pc)}
+.xdp{padding:8px 4px;border-top:1px solid rgba(127,127,127,.12)}.xdph{display:flex;align-items:center;gap:8px}.xdph b{font-size:14.5px}.xdp>small{display:block;color:var(--mut);font-size:12.5px}.xdsig{font:12px ui-monospace,Menlo,monospace;color:var(--pc);margin-top:3px;word-break:break-word}
+.xdh3{margin:18px 0 4px;font-size:16px;color:var(--pc)}.xdapi{margin:8px 0}.xdapi b{font-size:14px}
+.xdbtn{width:100%;margin-top:8px}.xdwarn{padding:12px 14px;border-radius:14px;background:rgba(255,59,48,.1);color:#ff6b61!important;font-size:13.5px!important}
+.pfb.v button{flex:none;height:50px;width:100%}
+/* analyse découpée en parties */
+.xsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px;margin:4px 0 12px}
+.xsgrid i{aspect-ratio:1;border-radius:8px;background:rgba(127,127,127,.15);display:grid;place-items:center;font-style:normal;position:relative;overflow:hidden;transition:background .25s,transform .25s var(--spring)}
+.xsgrid i b{font-size:10.5px;font-weight:700;color:var(--mut)}
+.xsgrid i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:translateX(-100%);animation:xsSh 1s linear infinite}
+.xsgrid i.ok{background:#34c759;transform:scale(1.04)}.xsgrid i.ok b,.xsgrid i.bad b{color:#fff}.xsgrid i.bad{background:#ff3b30}.xsgrid i.ok::after,.xsgrid i.bad::after{display:none}
+@keyframes xsSh{to{transform:translateX(100%)}}
+.xpc summary,.xpc summary b{text-align:left}.xpc summary{padding:12px 14px!important;min-height:0}.xpc summary b{font-weight:600}
+/* ===== menu d'alimentation : barre de la largeur du bouton (±2 px) ===== */
+#pw2{--pb:84px;position:fixed;inset:0;z-index:99995;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity .3s}#pw2.on{opacity:1}
+.p2bg{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(26px) saturate(1.2);-webkit-backdrop-filter:blur(26px) saturate(1.2)}
+.p2col{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.p2t{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;opacity:.6;transition:opacity .25s,transform .3s var(--spring)}
+.p2t span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}.p2t svg{width:19px;height:19px}.p2t b{font-size:16px}.p2t small{font-size:11.5px;opacity:0;transition:opacity .3s;max-height:0}
+#pw2.goup .p2t.up,#pw2.godn .p2t.dn{opacity:1;transform:scale(1.06)}#pw2.goup .p2t.up small{opacity:.85;max-height:20px}#pw2.goup .p2t.dn,#pw2.godn .p2t.up{opacity:.15}
+#pw2.goup .p2t.up span{background:#ff3b30}#pw2.godn .p2t.dn span{background:linear-gradient(135deg,#00c7a0,#0a59f7)}
+.p2track{--ku:0;--kd:0;position:relative;width:calc(var(--pb) + 2px);height:min(380px,46vh);border-radius:calc(var(--pb) / 2 + 1px);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:visible;transition:height .55s cubic-bezier(.2,1.3,.4,1)}
+.p2fill{position:absolute;left:0;right:0;border-radius:inherit;pointer-events:none;transition:opacity .25s}
+.p2fill.up{top:0;bottom:0;background:linear-gradient(180deg,#ff3b30,#c5160c);opacity:calc(var(--ku) * 1.1);clip-path:inset(0 0 calc((1 - var(--ku)) * 50%) 0 round calc(var(--pb) / 2))}
+.p2fill.dn{top:0;bottom:0;background:linear-gradient(0deg,#00c7a0,#0a59f7);opacity:calc(var(--kd) * 1.1);clip-path:inset(calc((1 - var(--kd)) * 50%) 0 0 0 round calc(var(--pb) / 2))}
+#pw2.goup .p2fill.up{opacity:1;clip-path:inset(0 round calc(var(--pb) / 2))}#pw2.godn .p2fill.dn{opacity:1;clip-path:inset(0 round calc(var(--pb) / 2))}
+.p2grow{position:absolute;left:0;right:0;bottom:0;height:100%;border-radius:inherit;background:linear-gradient(180deg,#ffb340,#ff6a00);opacity:0;transition:height .6s cubic-bezier(.2,1.3,.4,1),opacity .3s;pointer-events:none;box-shadow:0 0 60px rgba(255,140,0,.55)}
+#pw2.rsmode .p2grow{opacity:1;height:calc(100% + 26vh)}
+.p2arr{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;color:rgba(255,255,255,.55);animation:p2b 1.6s ease-in-out infinite;pointer-events:none}.p2arr.up{top:12px}.p2arr.dn{bottom:12px;animation-direction:reverse}.p2arr svg{width:22px;height:22px}#pw2.drag .p2arr{opacity:0}
+@keyframes p2b{50%{transform:translateY(-5px)}}
+.p2btn{position:absolute;left:1px;top:50%;width:var(--pb);height:var(--pb);margin-top:calc(var(--pb) / -2);border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;box-shadow:0 10px 30px rgba(0,0,0,.45);touch-action:none;cursor:grab;z-index:2;transition:color .3s}
+.p2btn>svg:first-child{width:34px;height:34px;stroke-width:2.4}#pw2.goup .p2btn{color:#ff3b30}#pw2.godn .p2btn{color:#0a8f9f}#pw2.rsmode .p2btn{color:#ff7a00}
+.p2ring{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);pointer-events:none}.p2ring circle{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:296;stroke-dashoffset:296;opacity:0}
+#pw2.hold .p2ring circle{opacity:1;animation:p2r 6s linear forwards}#pw2.rsmode .p2ring circle{opacity:0}@keyframes p2r{to{stroke-dashoffset:0}}
+.p2rs{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,20px);white-space:nowrap;display:flex;flex-direction:column;align-items:center;color:#fff;opacity:0;transition:.45s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+.p2rs b{font:800 34px/1 Outfit,system-ui;color:#ff9500;text-shadow:0 0 30px rgba(255,140,0,.6)}.p2rs b span{color:#fff}.p2rs small{margin-top:8px;font-size:14px;opacity:.9}
+#pw2.rsmode .p2rs{opacity:1;transform:translate(-50%,calc(-26vh + 40px))}#pw2.rsmode .p2t{opacity:0!important}
+.p2x{position:relative;padding:12px 26px;border-radius:22px;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+#pw2.fire .p2track{transform:scale(1.04);transition:transform .2s}
+/* ===== reloadSTART v2 ===== */
+.rs2 .rsi{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}.rs2 .rsi span{font-weight:700}
+.rs2 .rsi.usb{border-color:#ff9500!important;color:#ff9500}.rsunl{font-style:normal;color:#ff3b30;font-weight:800}
+.rsgal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.rsgal button{aspect-ratio:9/16;border-radius:10px;background:#222 center/cover;position:relative;overflow:hidden}.rsgal small{position:absolute;left:0;right:0;bottom:0;font-size:10px;padding:3px;background:rgba(0,0,0,.6);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcust,.bdest{position:fixed;inset:0;z-index:2147483600;background:#000;display:grid;place-items:center;transition:opacity .45s}.bcust.end,.bdest.end{opacity:0}
+.rspv .bcust{position:absolute}.bcust video,.bcust img{width:100%;height:100%;object-fit:contain}.bcust iframe,.bdest iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#boot .bdest,#boot .bcust{position:absolute}
+/* ===== USBchangeOS ===== */
+body.usbmode #notch,body.usbmode #gbar,body.usbmode .navbar{display:none!important}
+#usbm{position:fixed;inset:0;z-index:2147483000;color:#e8fff6;font-family:ui-monospace,Menlo,Consolas,monospace;opacity:0;transition:opacity .4s}#usbm.on{opacity:1}#usbm.bye{opacity:0}
+.usbg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#0e2b26,#030607 60%);}
+.usbg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(94,242,200,.05) 0 1px,transparent 1px 4px);pointer-events:none}
+.usbw{position:relative;height:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 30px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+.usbh{display:flex;align-items:center;gap:14px;margin-bottom:16px}.usbh b{display:block;font-size:24px;color:#ff9500;letter-spacing:.04em}.usbh small{opacity:.6;font-size:12px}
+.usbplug{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#ff9500;color:#1a0a00;box-shadow:0 0 30px rgba(255,149,0,.45)}.usbplug svg{width:28px;height:28px}
+.usbtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.usbtabs button{height:42px;border-radius:12px;background:rgba(94,242,200,.08);color:#9fffe0;font:700 13px ui-monospace,Menlo,monospace;border:1px solid rgba(94,242,200,.2)}.usbtabs button.on{background:#5ef2c8;color:#00140f}
+.usbtabs [data-t="restart"]{color:#ff9500;border-color:rgba(255,149,0,.35)}
+.usbb{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.usbcard{position:relative;padding:20px;border-radius:22px;background:linear-gradient(135deg,rgba(94,242,200,.12),rgba(10,89,247,.1));border:1px solid rgba(94,242,200,.25);cursor:pointer;animation:stIn .4s var(--spring) both}
+.usbcard b{display:block;font-size:22px;letter-spacing:.06em;margin:6px 0 2px}.usbcard small{opacity:.65;font-size:12px}.usbcard.x b{font-size:30px;background:linear-gradient(90deg,#b38bff,#5ef2c8);-webkit-background-clip:text;color:transparent}
+.usbcard.m{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:default;padding:28px 20px}.usbcard.m img{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 0 20px rgba(94,242,200,.4))}
+.usbtag{font-size:10.5px;padding:3px 8px;border-radius:6px;background:rgba(94,242,200,.2);color:#5ef2c8;font-weight:700}
+.usbbig{font-size:48px;color:#5ef2c8;font-weight:800}
+.usbgo{margin-top:16px;width:100%;max-width:300px;height:52px;border-radius:16px;background:#5ef2c8;color:#00140f;font:800 16px ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.usbprog{width:100%;max-width:300px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:16px;overflow:hidden}.usbprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ef2c8,#0a59f7);transition:width .05s}.usbst{margin-top:8px;opacity:.8!important}
+.usbback{align-self:flex-start;color:#5ef2c8;font:600 14px ui-monospace,Menlo,monospace;padding:6px 0}
+.usbsub{margin-top:6px;font-size:12px;opacity:.6;letter-spacing:.08em;text-transform:uppercase}.usbp{opacity:.7;font-size:13.5px;line-height:1.5}
+.usbimp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px;border-radius:20px;border:2px dashed rgba(94,242,200,.4);color:#e8fff6}.usbimp svg{width:30px;height:30px;color:#5ef2c8}.usbimp small{opacity:.6}
+.usbrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05)}.usbrow>span{font-size:10.5px;padding:4px 7px;border-radius:6px;background:#ff9500;color:#1a0a00;font-weight:800}.usbrow>div{flex:1;min-width:0}.usbrow b{display:block;font-size:14px}.usbrow small{opacity:.6;font-size:11.5px}
+.usbrow button{width:34px;height:34px;border-radius:10px;background:rgba(255,59,48,.15);color:#ff6b61;display:grid;place-items:center}.usbrow svg{width:17px;height:17px}
+.usbinfo{display:flex;flex-direction:column;gap:2px}.usbinfo div{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(94,242,200,.12);font-size:13.5px}.usbinfo span{opacity:.6}
+.usbft{text-align:center;font-size:11.5px;opacity:.5;padding-top:12px;user-select:none}
+.usbhold{position:fixed;z-index:2147483646;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;display:grid;place-items:center;color:#fff}.usbhold svg{position:absolute;inset:0;transform:rotate(-90deg)}.usbhold circle{fill:rgba(0,0,0,.3);stroke:#ff9500;stroke-width:5;stroke-dasharray:277;stroke-dashoffset:277;animation:usbH 20s linear forwards}.usbhold b{position:relative;font:800 24px ui-monospace,Menlo,monospace}
+@keyframes usbH{to{stroke-dashoffset:0}}
+#usbrun{position:fixed;inset:0;z-index:2147483640;background:#000}#usbrun iframe{width:100%;height:100%;border:0;display:block}
+
+
+/* USBchangeOS v2 : entrée + finitions */
+.usbintro{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#020504;transition:opacity .45s}.usbintro.out{opacity:0;pointer-events:none}
+.usbplug.big{width:84px;height:84px;border-radius:26px;animation:usbP 1.2s ease-in-out infinite}.usbplug.big svg{width:44px;height:44px}@keyframes usbP{50%{box-shadow:0 0 60px rgba(255,149,0,.8)}}
+.usbintro pre{margin:0;min-height:120px;font:13px/1.7 ui-monospace,Menlo,monospace;color:#5ef2c8;text-align:left;white-space:pre}
+.usbcard{transition:transform .25s var(--spring),box-shadow .25s}.usbcard:not(.m):active{transform:scale(.97)}.usbcard:not(.m):hover{box-shadow:0 0 0 1px #5ef2c8,0 12px 30px rgba(94,242,200,.15)}
+.usbcard.x::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(80% 120% at 100% 0%,rgba(179,139,255,.25),transparent 60%);pointer-events:none}
+.usbhold{transition:opacity .25s,transform .25s}.usbhold.out{opacity:0;transform:scale(.8)}.usbhold small{position:absolute;top:calc(100% + 6px);white-space:nowrap;font:600 12px ui-monospace,Menlo,monospace;color:#ff9500;text-shadow:0 1px 4px #000}
+.usbhold circle{animation-duration:16s!important}
+/* lanceur nextOS */
+#launcher{position:absolute;inset:0;z-index:55;background:#000;display:none}body.onhome.haslauncher #launcher{display:block}
+#launcher iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.haslauncher #home .pages,body.haslauncher #home .dots{visibility:hidden}body.haslauncher:not(.desk) #s-home>.dock{visibility:hidden}
+.lnchl{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.lnchl button{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:18px;background:var(--card);color:var(--tx);border:2px solid transparent;position:relative}
+.lnchl button.on{border-color:var(--acc)}.lnchl img{width:48px;height:48px;border-radius:14px;object-fit:contain}.lnchl b{font-size:12.5px;text-align:center;line-height:1.2}
+.lnchl i{position:absolute;top:8px;right:8px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(127,127,127,.5)}.lnchl .on i{background:var(--acc);border-color:var(--acc)}
+/* codes développeur */
+.dcodes{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}.dcodes>div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.1)}
+.dcodes b{font-size:14px}.dcodes code{grid-row:1/3;grid-column:2;align-self:center;font:700 15px ui-monospace,Menlo,monospace;padding:6px 10px;border-radius:10px;background:rgba(255,149,0,.15);color:#ff9500;user-select:all}.dcodes small{font-size:11.5px;color:var(--mut)}
+.p2rs{z-index:4}.p2rs b{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.8)}.p2rs b span{color:#ff9500;text-shadow:0 0 2px #000,0 2px 12px rgba(0,0,0,.6)}.p2rs small{text-shadow:0 1px 6px rgba(0,0,0,.7)}#pw2.rsmode .p2rs{transform:translate(-50%,-13vh)}
+#pw2 .p2rs{top:0;bottom:auto;transform:translate(-50%,24px)}#pw2.rsmode .p2rs{transform:translate(-50%,0)}
 
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx)}
 #app{position:fixed;inset:0;display:block!important}
@@ -1354,7 +1664,7 @@ const addNotif=n=>{notch(n.title+(n.text?' · '+n.text:''),'info')};const ago2=t
 const M11_FB_DEFAULT=''.indexOf('__')===0?'':'';
 const RELAY={};
 RELAY.url=()=>{let u=String((typeof S!=='undefined'&&S.fbUrl)||M11_FB_DEFAULT||'').trim().replace(/\/+$/,'');if(u&&!/^https:\/\//.test(u))u='https://'+u;return u};
-RELAY.on=()=>!!RELAY.url()&&!(typeof S!=='undefined'&&S.ui&&S.ui.air);
+RELAY.on=()=>false;/* Firebase retiré : tout passe par le réseau modestOS (ntfy) */
 RELAY.k=s=>String(s).replace(/[.#$\[\]\/]/g,'_');
 RELAY.req=async(path,method='GET',body,qs='')=>{const r=await fetch(RELAY.url()+'/'+path+'.json'+(qs?'?'+qs:''),{method,headers:body!==undefined?{'Content-Type':'application/json'}:{},body:body!==undefined?JSON.stringify(body):undefined,cache:'no-store'});
   if(!r.ok){let m='';try{m=(await r.json()).error||''}catch(e){}throw new Error('Serveur '+r.status+(m?' · '+m:''))}return r.json()};
@@ -1508,6 +1818,18 @@ const XPERMS=[['camera','Appareil photo','Prendre des photos et filmer','<path d
   ['xsharing','X-Sharing','Envoyer des fichiers à d\'autres appareils','<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/>'],
   ['vibrate','Vibreur','Faire vibrer le téléphone','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/>'],
   ['settings','Réglages','Changer le thème et la luminosité','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>']];
+const XPERMS2=[['profile','Profil','Voir votre prénom, nom et modestOS ID','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
+  ['notes','Notes','Lire et créer des notes','<path d="M5 3h10l4 4v14H5Z"/><path d="M9 12h6M9 16h4"/>'],
+  ['calendar','Agenda','Lire et ajouter des événements','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+  ['alarms','Alarmes','Voir et créer des alarmes','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M19 3l3 3"/>'],
+  ['shared','Données partagées','Espace de données commun à vos applications','<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'],
+  ['device','Infos de l\'appareil','Nom, modèle, batterie, version de modestOS','<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>']];
+XPERMS2.forEach(x=>XPERMS.push(x));
+const XPCAT=[['media','Caméra et son','#ff9500',['camera','micro']],['files','Photos et fichiers','#2f8bff',['gallery','photos','files']],['data','Données personnelles','#af52de',['profile','notes','calendar','alarms','shared','device']],['system','Système','#34c759',['wallpaper','settings','install','notif','vibrate']],['net','Réseau, position et partage','#ff2d55',['net','location','xsharing','clipboard']]];
+window.XPCAT=XPCAT;
+/* sélecteur d'autorisations rangé par catégories (création d'app, XCode) */
+const xpermUI=sel=>`<div class="xpcats">${XPCAT.map(([ck,cn,cc,ks])=>{const n=ks.filter(k=>sel.has(k)).length;return`<details class="xpc" ${n?'open':''} style="--pc:${cc}"><summary><span class="xpcd"></span><b>${cn}</b><em>${n?n+' choisie'+(n>1?'s':''):''}</em></summary><div class="xperm">${ks.map(k=>{const x=XPERMS.find(z=>z[0]===k);return x?`<button type="button" data-p="${k}" class="${sel.has(k)?'on':''}"><span>${IC(x[3])}</span><b>${x[1]}</b><small>${x[2]}</small><i></i></button>`:''}).join('')}</div></details>`}).join('')}</div>`;
+window.xpermUI=xpermUI;
 const XPERM_GUESS={'Caméra':'camera','Microphone':'micro','Position':'location','Notifications':'notif'};
 window.XPERMS=XPERMS;
 const XCATS=[['all','Tout'],['tools','Outils'],['prod','Productivité'],['games','Jeux'],['social','Social'],['edu','Éducation'],['media','Multimédia'],['other','Autre']];
@@ -1531,14 +1853,14 @@ const verCmp=(x,y)=>{const p=s=>String(s||'0').split(/[.\-]/).map(n=>parseInt(n)
 const stateOf=a=>{const i=instOf(a);if(!i)return'get';if(a.src!=='sys'&&i.ver&&a.ver&&verCmp(a.ver,i.ver)>0)return'upd';return'open'};
 async function htmlOf(a){if(a.src==='sys')return oaHTML(a.k);if(a.src==='net')return XN2.html(a);if(a.src==='local'){const r=await DB.get('kv','pub_'+a.id);return r&&r.v}const r=await fetch(GH.raw(a.html)+'?t='+Date.now());if(!r.ok)throw new Error('Téléchargement impossible');return r.text()}
 async function installApp(a,btn){if(XN2.banned&&XN2.banned(a.id)){notch('Application bannie du Xstore','err',2000);return false}
-  const P=(a.perms||[]).filter(k=>XPERMS.some(x=>x[0]===k));if(a.src!=='sys'&&P.length&&!(await permAsk(a,P)))return false;
+  const P=(a.perms||[]).filter(k=>XPERMS.some(x=>x[0]===k));let G=null;if(a.src!=='sys'&&P.length){G=await permAsk(a,P);if(!G)return false}
   if(btn){btn.classList.add('dl');btn.style.setProperty('--p',0)}
   try{let p=0;const ti=setInterval(()=>{p=Math.min(.9,p+.12);btn&&btn.style.setProperty('--p',p)},90);const html=await htmlOf(a);clearInterval(ti);if(!html)throw new Error('Fichier introuvable');
     btn&&btn.style.setProperty('--p',1);await sleep(250);
-    if(a.src==='sys')await OS.install({id:a.id,name:a.name,html});else{await OS.install({id:a.id,name:a.name,icon:a.icon,html,category:catName(a.cat),ver:a.ver,dev:a.dev,force:true,orient:a.orient||'auto',perms:P})}
+    if(a.src==='sys')await OS.install({id:a.id,name:a.name,html});else{await OS.install({id:a.id,name:a.name,icon:a.icon,html,category:catName(a.cat),ver:a.ver,dev:a.dev,force:true,orient:a.orient||'auto',perms:P,grant:G&&G!==true?G:null})}
     return true}catch(e){notch(e.message||'Installation impossible','err');return false}finally{btn&&btn.classList.remove('dl')}}
 /* fenêtre « Cette application pourra… » avant l'installation */
-const permAsk=(a,P)=>new Promise(r=>{const sh=OS.sheet('Installer '+esc(a.name)+' ?',`<p class="sub">Cette application pourra :</p><div class="xpl">${P.map(k=>{const x=XPERMS.find(z=>z[0]===k);return`<div><span>${IC(x[3])}</span><b>${x[1]}</b><small>${x[2]}</small></div>`}).join('')}</div><p class="gf">Vous pourrez retirer une autorisation dans Paramètres › Applications.</p><div class="foot"><button class="btn sec" id="paN">Annuler</button><button class="btn" id="paY">Installer</button></div>`);
+const permAsk=(a,P)=>(typeof OS!=='undefined'&&OS.permFlow)?OS.permFlow(a,P):new Promise(r=>{const sh=OS.sheet('Installer '+esc(a.name)+' ?',`<p class="sub">Cette application pourra :</p><div class="xpl">${P.map(k=>{const x=XPERMS.find(z=>z[0]===k);return`<div><span>${IC(x[3])}</span><b>${x[1]}</b><small>${x[2]}</small></div>`}).join('')}</div><p class="gf">Vous pourrez retirer une autorisation dans Paramètres › Applications.</p><div class="foot"><button class="btn sec" id="paN">Annuler</button><button class="btn" id="paY">Installer</button></div>`);
   let done=false;sh.querySelector('#paY').onclick=()=>{done=true;r(true);sh.close()};sh.querySelector('#paN').onclick=()=>{done=true;r(false);sh.close()};
   const obs=new MutationObserver(()=>{if(!sh.isConnected){obs.disconnect();if(!done)r(false)}});obs.observe(document.body,{childList:true})});
 /* image → data URL redimensionnée */
@@ -1551,7 +1873,7 @@ OS.xstoreReceive=async blob=>{try{const o=JSON.parse(await blob.text());if(o.typ
 
 RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
   root.innerHTML=`<div class="av xst" style="padding-bottom:calc(env(safe-area-inset-bottom) + 110px)"><div class="avc" id="xsB"></div></div><div class="tabs" id="xsTabs"></div>`;
-  const TABS=()=>[['home','Accueil','<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>'],['cats','Catégories','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['pub','Publier','<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'],['mine','Mes apps','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']].concat(XN2.cur()&&XN2.cur().admin?[['admin','Validation','<path d="M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/>']]:[]);
+  const TABS=()=>[['home','Accueil','<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>'],['cats','Catégories','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['vids','Vidéos','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>'],['pub','Publier','<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'],['mine','Mes apps','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']].concat(XN2.cur()&&XN2.cur().admin?[['admin','Validation','<path d="M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/>']]:[]);
   const drawTabs=()=>{const n=(S.store.queue||[]).length;root.querySelector('#xsTabs').innerHTML=TABS().map(([k,t,p])=>`<button data-t="${k}">${IC(p)}${t}${k==='admin'&&n?`<i class="xbadge">${n}</i>`:''}</button>`).join('')};drawTabs();
   const B=root.querySelector('#xsB');
   const btn=a=>{const s=stateOf(a);return`<button class="xbtn ${s}" data-act="${s}" data-id="${esc(a.id)}"><span>${s==='get'?'Installer':s==='upd'?'Mettre à jour':'Ouvrir'}</span></button>`};
@@ -1570,8 +1892,9 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
     if(tab==='cats'){B.innerHTML=head('Catégories')+`<div class="xcatg">${XCATS.slice(1).map(([k,n],i)=>{const c=allApps().filter(a=>a.cat===k).length;return`<button class="xcat" data-catgo="${k}" style="--h:${i*52+190}"><b>${n}</b><small>${c} app${c>1?'s':''}</small></button>`}).join('')}</div>`}
     if(tab==='pub'){if(!XN2.cur())accGate();else pubForm()}
     if(tab==='admin')adminView();
+    if(tab==='vids')vidsView();
     if(tab==='mine'){const inst=allApps().filter(a=>instOf(a)),ups=inst.filter(a=>stateOf(a)==='upd'),mine=S.store.local.concat(S.store.remote.filter(a=>a.by===S.device.xscode));const acc=XN2.cur(),subs=(S.store.subs||[]).filter(x=>acc&&x.by===acc.pseudo);
-      B.innerHTML=head('Mes apps')+(acc?`<div class="xacc"><span class="xav">${esc(acc.pseudo[0].toUpperCase())}</span><div><b>${esc(acc.pseudo)}${acc.admin?' <i class="xadm">ADMIN</i>':''}</b><small>Compte développeur Xstore</small></div><button class="xbtn open" data-acc="out"><span>Déconnexion</span></button></div>`:`<button class="xacc in" data-t="pub"><span class="xav">?</span><div><b>Se connecter</b><small>Créez un compte pour publier vos applications</small></div></button>`)
+      B.innerHTML=head('Mes apps')+(acc?`<div class="xacc"><span class="xav">${esc(acc.pseudo[0].toUpperCase())}</span><div><b>${esc(acc.pseudo)}${acc.admin?' <i class="xadm">ADMIN</i>':''}</b><small>Compte développeur Xstore</small></div><button class="xbtn open" data-acc="out"><span>Déconnexion</span></button></div><div class="xaccb"><button data-devsp="1">${IC('<path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>')}<b>Espace développeur</b><small>Créer des apps pour modestOS</small></button>${acc.admin?`<button data-vpub="1">${IC('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>')}<b>Publier une vidéo</b><small>Sous le nom XIARA</small></button>`:''}</div>`:`<button class="xacc in" data-t="pub"><span class="xav">?</span><div><b>Se connecter</b><small>Créez un compte pour publier vos applications</small></div></button>`)
         +(subs.length?`<div class="gl">Mes demandes de publication</div><div class="grp xlist">${subs.map(x=>`<div class="xrow"><img class="xic" src="${x.icon||ICO.xstore}" alt=""><div class="xtx"><b>${esc(x.name)} <small style="display:inline">v${esc(x.ver)}</small></b><small>${x.st==='pending'?'En attente de validation · envoyée '+ago2(x.sentAt):x.st==='ok'?'Acceptée et publiée':'Refusée'+(x.reason?' : '+esc(x.reason):'')}</small></div><span class="xst2 ${x.st}">${x.st==='pending'?'En attente':x.st==='ok'?'Publiée':'Refusée'}</span></div>`).join('')}</div>`:'')+(ups.length?`<div class="xupd"><b>${ups.length} mise${ups.length>1?'s':''} à jour disponible${ups.length>1?'s':''}</b><button class="xbtn upd" data-allupd="1"><span>Tout mettre à jour</span></button></div>`:'')
         +`<div class="gl">Installées (${inst.length})</div>${inst.length?`<div class="grp xlist">${inst.map(card).join('')}</div>`:'<div class="empty">Aucune application installée</div>'}`
         +(acc?(()=>{const my=(S.store.net||[]).filter(a=>a.dev===acc.pseudo||(acc.admin&&a.dev==='ADMIN'));return my.length?`<div class="gl">Mes applications sur le Xstore</div><div class="grp xlist">${my.map(a=>`<div class="xrow" data-open="${esc(a.id)}"><img class="xic" src="${a.icon||ICO.xstore}" alt=""><div class="xtx"><b>${esc(a.name)}</b><small>v${esc(a.ver||'')} · publiée pour tous</small></div><button class="xbtn open" data-edit="${esc(a.id)}"><span>Mise à jour</span></button></div>`).join('')}</div>`:''})():'')
@@ -1601,7 +1924,7 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
       <div class="f xori" id="pOw" style="${e.cat==='games'?'':'display:none'}"><label>Lancement du jeu</label><div class="seg" id="pO">${[['auto','Automatique'],['portrait','Portrait'],['landscape','Paysage']].map(([k,n])=>`<button type="button" data-o="${k}" class="${(e.orient||'auto')===k?'on':''}"><i class="ori ori-${k}"></i>${n}</button>`).join('')}</div></div>
       <div class="f"><label>Développeur</label><input id="pD" maxlength="40" value="${esc(e.dev||((S.profile&&S.profile.first||'')+' '+(S.profile&&S.profile.last||'')).trim())}"></div>
       <div class="f"><label>Description *</label><textarea id="pT" maxlength="2000" rows="4">${esc(e.desc||'')}</textarea></div>
-      <div class="f"><label>Autorisations demandées</label><div class="xperm" id="pP">${XPERMS.map(([k,n,d,ic])=>`<button type="button" data-p="${k}" class="${(e.perms||[]).includes(k)?'on':''}"><span>${IC(ic)}</span><b>${n}</b><small>${d}</small><i></i></button>`).join('')}</div><div class="gf">L'application ne pourra utiliser que ce que vous cochez. L'utilisateur les verra avant d'installer.</div></div>
+      <div class="f"><label>Autorisations demandées</label><div id="pP">${xpermUI(new Set(e.perms||[]))}</div><div class="gf">L'application ne pourra utiliser que ce que vous cochez. L'utilisateur les verra avant d'installer.</div></div>
       <div class="f"><label>Fichier HTML de l'application * <small style="opacity:.6">(11 Go max.)</small></label><button class="xfile" id="pH">${IC('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>')}<span id="pHn">${edit?'Garder le fichier actuel ou en choisir un nouveau':'Choisir un fichier .html'}</span></button></div>
       <div class="f"><label>Captures d'écran (facultatif, 4 max.)</label><div class="xshp" id="pS">${(e.shots||[]).filter(s=>/^data:/.test(s)).map(s=>`<img src="${s}">`).join('')}<button id="pSa">+</button></div></div>
       <div class="f"><label>Publier sur</label><div class="seg" id="pW"><button data-w="review" class="on">Xstore public</button><button data-w="local">Ce téléphone</button>${XN2.cur()&&XN2.cur().admin?'<button data-w="direct">Publier directement</button>':''}${XN2.cur()&&XN2.cur().admin&&can?'<button data-w="gh">GitHub direct</button>':''}</div></div>
@@ -1628,13 +1951,15 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
       if(!html&&edit)html=await htmlOf(edit).catch(()=>null);if(!html)return m.textContent='Fichier HTML introuvable';
       if(edit&&edit.src==='net'){const own=XN2.owner(edit.id);if(own&&own!==XN2.cur().pseudo&&!XN2.cur().admin)return m.textContent='Seul '+own+' peut mettre à jour cette application';where=where==='local'?'review':where}
       const app={id:edit?edit.id:'x_'+slug(name)+'-'+uid().slice(-4),name,ver,cat:v('#pC'),dev:v('#pD')||'Anonyme',desc,icon,size:new Blob([html]).size,updated:Date.now(),by:S.device.xscode,orient:v('#pC')==='games'?orient:'auto'};
+      /* ADMIN : code 1907&2010 = publié tout de suite, sans analyse ni validation */
+      if(XN2.cur()&&XN2.cur().admin&&typeof OS!=='undefined'&&OS.adminCode){if(!await OS.adminCode())return;app.perms=[...perms];app.dev=XN2.cur().pseudo;try{notch('Publication…','info',0);await XN2.adminPublish(app,html,shots,{score:100,findings:[]});notch(app.name+' est publiée pour tous','ok',2200);if(navigator.vibrate)navigator.vibrate([20,40,20]);tab='mine';drawTabs();render()}catch(err){m.textContent=err.message}return}
       const rep=await XSCAN.run({html,name,icon,shots,id:app.id,existing:allApps(),context:'publish',dupBlock:!edit,needIcon:true});if(!rep.ok)return;(rep.perms||[]).forEach(t=>{const k=XPERM_GUESS[t];if(k&&!perms.has(k)){perms.add(k);notch('Autorisation ajoutée : '+t,'info',1600)}});app.perms=[...perms];app.score=rep.score;
       app.dev=XN2.cur().pseudo;if(where==='review'){await sendReview(app,html,shots,rep);return}
       if(where==='direct'){try{notch('Publication…','info',0);await XN2.adminPublish(app,html,shots,rep);notch(app.name+' est publiée pour tous','ok',2000);tab='admin';drawTabs();render()}catch(err){m.textContent=err.message}return}
       await publish(app,html,shots,where)}};
   const sendReview=async(app,html,shots,rep)=>{const ov=h(`<div class="xpub"><div class="xpc"><img src="${app.icon}"><b>${esc(app.name)}</b><div class="xsteps"><div data-s="0">Préparation du paquet</div><div data-s="1">Envoi à l'équipe Xstore</div><div data-s="2">En attente de validation</div></div><div class="pbar"><i></i></div><small id="xpm"></small></div></div>`);document.body.appendChild(ov);
     const step=(i,p)=>{ov.querySelectorAll('[data-s]').forEach(d=>{d.classList.toggle('done',+d.dataset.s<i);d.classList.toggle('cur',+d.dataset.s===i)});ov.querySelector('.pbar i').style.width=(p*100)+'%'};
-    try{step(0,.15);await sleep(450);step(1,.45);await XN2.submit(app,html,shots,{score:rep.score,findings:rep.findings.map(f=>f.lvl+':'+f.t),perms:rep.perms});step(2,.9);await sleep(700);step(3,1);ov.querySelector('.xpc').classList.add('ok');ov.querySelector('#xpm').textContent='Demande envoyée ! Vous serez prévenu de la décision.';if(navigator.vibrate)navigator.vibrate([20,40,20]);await sleep(1800);ov.remove();tab='mine';render()}
+    try{step(0,.15);await sleep(450);step(1,.45);const rr=await XN2.submit(app,html,shots,{score:rep.score,findings:rep.findings.map(f=>f.lvl+':'+f.t),perms:rep.perms});step(2,.9);await sleep(500);step(3,1);ov.querySelector('.xpc').classList.add('ok');ov.querySelector('#xpm').textContent=rr==='slow'||rr==='later'?'Demande enregistrée ! L\'envoi continue en arrière-plan.':'Demande envoyée ! Vous serez prévenu de la décision.';if(navigator.vibrate)navigator.vibrate([20,40,20]);await sleep(1800);ov.remove();tab='mine';render()}
     catch(e){ov.querySelector('#xpm').textContent=e.message||'Envoi impossible';ov.querySelector('.xpc').classList.add('bad');setTimeout(()=>ov.remove(),3500)}};
   const accGate=(mode='in')=>{B.innerHTML=head('Publier')+`<div class="xgate"><div class="xgi">${IC('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')}</div><b>${mode==='in'?'Connexion développeur':'Créer un compte développeur'}</b><small>${mode==='in'?'Un compte Xstore est nécessaire pour publier une application.':'Choisissez un pseudo : il sera affiché sur vos applications.'}</small>
       <div class="f"><label>Pseudo</label><input id="aP" maxlength="20" autocapitalize="off" autocomplete="username"></div><div class="f"><label>Mot de passe</label><input id="aW" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}"></div>${mode==='up'?'<div class="f"><label>Confirmer le mot de passe</label><input id="aW2" type="password" autocomplete="new-password"></div>':''}
@@ -1649,6 +1974,22 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
       +`<div class="gl">Applications publiées (${(S.store.net||[]).length})</div>`+((S.store.net||[]).length?`<div class="grp xlist">${S.store.net.map(a=>`<div class="xrow"><img class="xic" src="${a.icon||ICO.xstore}" alt=""><div class="xtx"><b>${esc(a.name)} <small style="display:inline">v${esc(a.ver||'')}</small></b><small>${esc(a.dev||'?')}${a.size?' · '+fmtB(a.size):''}</small></div><button class="xbtn open" data-adm="del" data-id="${esc(a.id)}"><span>Supprimer</span></button><button class="xbtn xban2" data-adm="ban" data-id="${esc(a.id)}"><span>Bannir</span></button></div>`).join('')}</div>`:'<div class="empty">Aucune application publiée</div>')
       +(Object.keys(S.store.bans||{}).length?`<div class="gl">Applications bannies</div><div class="grp xlist">${Object.values(S.store.bans).map(b=>`<div class="xrow"><span class="xic xbic">${IC('<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>')}</span><div class="xtx"><b>${esc(b.name||b.id)}</b><small>${esc(b.reason||'Sans raison')} · ${ago2(b.t||Date.now())}</small></div><button class="xbtn open" data-adm="unban" data-id="${esc(b.id)}"><span>Débannir</span></button></div>`).join('')}</div>`:'')
       +`<p class="gf">Les demandes sont reçues par le réseau Xstore. Une application acceptée apparaît dans le catalogue de tous les modestOS 11${GH.canPub()?' et sur GitHub':''}.</p>`};
+  const fmtD=d=>{d=Math.round(d||0);return Math.floor(d/60)+':'+String(d%60).padStart(2,'0')};
+  const vidsView=()=>{const V=S.store.vids||[];const acc=XN2.cur();
+    B.innerHTML=head('Vidéos')+`<div class="xvhero"><span class="xvlogo">XIARA</span><div><b>Vidéos officielles</b><small>Nouveautés, tutoriels et annonces de modestOS</small></div></div>`
+      +(acc&&acc.admin?`<button class="btn xvpub" data-vpub="1">${IC('<path d="M12 5v14M5 12h14"/>')} Publier une vidéo XIARA</button>`:'')
+      +(V.length?`<div class="xvlist">${V.map((v,i)=>{const gone=v.exp&&v.exp<Date.now();return`<div class="xvc" data-vplay="${esc(v.id)}" style="--i:${i}"><div class="xvt" style="${v.thumb?`background-image:url(${v.thumb})`:''}"><span class="xvplay">${IC('<path d="M8 5v14l11-7Z"/>')}</span>${v.dur?`<em>${fmtD(v.dur)}</em>`:''}${gone?'<i class="xvexp">bientôt</i>':''}</div><div class="xvi"><span class="xvav">X</span><div><b>${esc(v.title)}</b><small>XIARA <i class="xvok">${IC('<path d="m5 12 5 5 9-10"/>')}</i> · ${ago2(v.t||Date.now())}</small></div>${acc&&acc.admin?`<button class="xvdel" data-vdel="${esc(v.id)}">${IC('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')}</button>`:''}</div></div>`}).join('')}</div>`:'<div class="empty">Aucune vidéo pour le moment</div>')};
+  const vidPlay=id=>{const v=(S.store.vids||[]).find(x=>x.id===id);if(!v)return;const ok=v.url&&!(v.exp&&v.exp<Date.now());
+    const o=h(`<div class="xvp"><div class="xvpbg"></div><div class="xvpw"><div class="xvpv">${ok?`<video src="${esc(v.url)}" controls autoplay playsinline poster="${v.thumb||''}"></video>`:`<div class="xvna">${IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<b>Vidéo bientôt disponible</b><small>Le lien est en cours de renvoi par XIARA. Réessayez dans quelques minutes.</small></div>`}</div>
+      <div class="xvpi"><span class="xvav">X</span><div><b>${esc(v.title)}</b><small>XIARA <i class="xvok">${IC('<path d="m5 12 5 5 9-10"/>')}</i> · ${new Date(v.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</small></div><button class="xvx">${IC('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>${v.desc?`<p>${esc(v.desc)}</p>`:''}</div></div>`);
+    document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));const cl=()=>{const vd=o.querySelector('video');vd&&vd.pause();o.classList.remove('on');setTimeout(()=>o.remove(),300)};o.querySelector('.xvx').onclick=cl;o.querySelector('.xvpbg').onclick=cl};
+  const vidPub=()=>{const sh=OS.sheet('Publier une vidéo XIARA',`<div class="xvdrop" id="vdF"><input type="file" accept="video/*" id="vdI" hidden>${IC('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>')}<b>Choisir une vidéo</b><small>${GH.canPub()?'GitHub configuré : jusqu\'à 40 Mo, permanente':'Jusqu\'à 15 Mo · renvoyée automatiquement par cet appareil'}</small></div>
+      <div class="f"><label>Titre</label><input id="vdT" maxlength="80" placeholder="Nouveautés de modestOS 11"></div><div class="f"><label>Description</label><textarea id="vdD" rows="3" maxlength="300"></textarea></div><div class="pbar" id="vdB" style="opacity:0"><i></i></div><div class="msg" id="vdM"></div><button class="btn" id="vdG" style="width:100%">Publier sous le nom XIARA</button>`);
+    let file=null;const I=sh.querySelector('#vdI');sh.querySelector('#vdF').onclick=()=>I.click();
+    I.onchange=async()=>{file=I.files[0];if(!file)return;const t=await XV.thumb(file);const d=sh.querySelector('#vdF');d.classList.add('has');d.style.backgroundImage=t.img?`url(${t.img})`:'';d.querySelector('b').textContent=file.name;d.querySelector('small').textContent=fmtB(file.size)+(t.dur?' · '+fmtD(t.dur):'');const T=sh.querySelector('#vdT');if(!T.value)T.value=file.name.replace(/\.\w+$/,'')};
+    sh.querySelector('#vdG').onclick=async()=>{const M=sh.querySelector('#vdM');if(!file){M.className='msg err';M.textContent='Choisissez une vidéo';return}const G=sh.querySelector('#vdG');G.disabled=true;sh.querySelector('#vdB').style.opacity=1;
+      try{await XV.publish(file,sh.querySelector('#vdT').value.trim(),sh.querySelector('#vdD').value.trim(),p=>sh.querySelector('#vdB i').style.width=(p*100)+'%');sh.close();notch('Vidéo publiée par XIARA','ok',2000);tab='vids';drawTabs();render()}
+      catch(err){M.className='msg err';M.textContent=err.message;G.disabled=false}}};
   const adminAct=async(k,i,id)=>{const q=(S.store.queue||[])[i];if(k==='sync'){notch('Actualisation…','info',800);await XN2.sync();drawTabs();render();return}
     if(k==='new'){tab='pub';root.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='pub'));pubForm();const d=B.querySelector('#pW [data-w="direct"]');d&&d.click();return}
     if(k==='del'||k==='ban'){const a=(S.store.net||[]).find(x=>x.id===id);if(!a)return;let reason='';
@@ -1679,6 +2020,7 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
     <div class="row"><div class="f"><label>Branche</label><input id="gb" value="${esc(g.branch||'main')}" autocapitalize="off"></div><div class="f"><label>Jeton (pour publier)</label><input id="gt" type="password" value="${esc(g.token)}" placeholder="github_pat_…" autocapitalize="off"></div></div>
     <div class="gf" style="margin:0 2px 12px">Le jeton reste uniquement sur ce téléphone. Utilisez un jeton limité à ce seul dépôt.</div>
     <div class="msg" id="gm"></div><div class="foot"><button class="btn sec" id="gtest">Tester</button><button class="btn" id="gsave">Enregistrer</button></div>
+    ${typeof OS!=="undefined"&&OS.devCodesHTML?`<div class="gl" style="margin-top:14px">Codes développeur</div>${OS.devCodesHTML()}`:""}
     <button class="rw" id="glink" style="margin-top:12px;border-radius:18px;background:rgba(127,127,127,.1)"><span class="rl">Lien du Xstore<small>QR code et lien à partager</small></span>${IC('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>')}</button>`);
     sh.querySelector('#glink').onclick=()=>{sh.close();XN2.linkSheet()};
     const rd=()=>({owner:sh.querySelector('#go').value.trim(),repo:sh.querySelector('#gr').value.trim(),branch:sh.querySelector('#gb').value.trim()||'main',token:sh.querySelector('#gt').value.trim()});
@@ -1690,6 +2032,10 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
   root.addEventListener('click',async e=>{if(e.target.closest('.xdet'))return;const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render();B.parentElement.scrollTop=0;return}
     if(e.target.closest('[data-cfg]'))return cfg();
     const ad=e.target.closest('[data-adm]');if(ad)return adminAct(ad.dataset.adm,+ad.dataset.i,ad.dataset.id);
+    if(e.target.closest('[data-devsp]'))return XDEV.open();
+    if(e.target.closest('[data-vpub]'))return vidPub();
+    const vp=e.target.closest('[data-vplay]');if(vp)return vidPlay(vp.dataset.vplay);
+    const vd=e.target.closest('[data-vdel]');if(vd){e.stopPropagation();const v=S.store.vids.find(x=>x.id===vd.dataset.vdel);if(v&&await ask('Supprimer « '+v.title+' » ?','Elle disparaîtra du Xstore pour tout le monde.','Supprimer',1)){await XV.remove(v.id);render()}return}
     const ac=e.target.closest('[data-acc]');if(ac){XN2.logout();drawTabs();tab='home';render();return}
     const c=e.target.closest('[data-cat]');if(c){S.store.cat=c.dataset.cat;save();render();return}
     const cg=e.target.closest('[data-catgo]');if(cg){S.store.cat=cg.dataset.catgo;tab='home';render();return}
@@ -1699,6 +2045,128 @@ RUN.xstore=(root,arg)=>{let tab='home',q='',sel=null,loading=false;
     const o=e.target.closest('[data-open]');if(o){const a=allApps().find(z=>z.id===o.dataset.open);if(a)detail(a)}});
   render();refresh(false);const ah=(location.hash.match(/^#app-([\w\-]+)/)||[])[1]||(arg&&arg.app);if(ah)setTimeout(()=>{const a=allApps().find(z=>z.id===ah);if(a)detail(a)},600);
   return{back:()=>{const d=root.querySelector('.xdet');if(d){sel&&sel();return true}if(tab!=='home'){tab='home';render();return true}return false},show:()=>{if(!root.querySelector('.xdet'))render();refresh(false)},hide:()=>clearInterval(root._ban)}};
+
+/* =====================================================================
+   Analyse ultra-rapide : le code est découpé en 15 à 25 parties
+   analysées en parallèle (plusieurs cœurs du processeur)
+   ===================================================================== */
+const SCANW=`self.onmessage=function(e){var d=e.data,out=[];for(var i=0;i<d.parts.length;i++){var p=d.parts[i],hit=[];for(var j=0;j<d.rules.length;j++){var r=d.rules[j];try{if(new RegExp(r[2],r[3]).test(p.t))hit.push(j)}catch(x){}}out.push({i:p.i,hit:hit})}self.postMessage(out)}`;
+XSCAN.split=html=>{const N=Math.max(15,Math.min(25,Math.ceil(html.length/6000)));const L=Math.ceil(html.length/N),OV=2200,parts=[];for(let i=0;i<N;i++)parts.push({i,t:html.slice(Math.max(0,i*L-OV),Math.min(html.length,(i+1)*L))});return parts};
+XSCAN.par=async(html,rules,onPart)=>{const parts=XSCAN.split(html);const R=rules.map(r=>[r[0],r[1],r[2].source,r[2].flags]);const hits=new Set();
+  const W=Math.max(1,Math.min(6,(navigator.hardwareConcurrency||4)-1));let url=null;
+  try{url=URL.createObjectURL(new Blob([SCANW],{type:'text/javascript'}));const groups=Array.from({length:W},()=>[]);parts.forEach((p,i)=>groups[i%W].push(p));
+    await Promise.all(groups.map(g=>new Promise((res,rej)=>{if(!g.length)return res();const w=new Worker(url);const to=setTimeout(()=>{w.terminate();rej(new Error('lent'))},8000);
+      w.onmessage=e=>{clearTimeout(to);e.data.forEach(r=>{r.hit.forEach(j=>hits.add(j));onPart&&onPart(r.i,r.hit.length)});w.terminate();res()};w.onerror=e=>{clearTimeout(to);w.terminate();rej(e)};w.postMessage({parts:g,rules:R})})))}
+  catch(e){/* sans Worker : même découpage, sur le fil principal */for(const p of parts){rules.forEach((r,j)=>{if(r[2].test(p.t))hits.add(j)});onPart&&onPart(p.i,0);await new Promise(r=>setTimeout(r,0))}}
+  finally{url&&URL.revokeObjectURL(url)}return{n:parts.length,hits:[...hits].map(j=>rules[j])}};
+XSCAN.run=(o)=>new Promise(async done=>{const html=o.html||'',name=(o.name||'').trim();const t0=performance.now();
+  const N=XSCAN.split(html).length;
+  const ov=h(`<div class="xscan fast"><div class="xsw"><div class="xsh"><div class="xsrg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="r0"/><circle cx="60" cy="60" r="54" class="r1"/></svg><img src="${o.icon||ICO.xstore}" alt=""><i class="beam"></i></div>
+    <div><b>${esc(name||'Application')}</b><small id="xsPct">Découpage en ${N} parties…</small></div></div>
+    <div class="xsgrid" style="--n:${N}">${Array.from({length:N},(_,i)=>`<i data-p="${i}"><b>${i+1}</b></i>`).join('')}</div>
+    <div class="xslist">${[['pkg','Paquet et fichier'],['img','Images et titre'],['mal','Virus et code malveillant ('+N+' parties en parallèle)'],['perm','Autorisations et compatibilité']].map(([k,t],i)=>`<div class="xsi" data-k="${k}" style="--i:${i}"><span class="xsk"></span><div><b>${t}</b><small>En attente</small></div></div>`).join('')}</div>
+    <div class="xsres"></div></div></div>`);
+  document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
+  const F=[],P=[];let score=100;const add=(lvl,t)=>{F.push({lvl,t});score-=lvl==='crit'?60:lvl==='warn'?8:0};const pct=ov.querySelector('#xsPct');
+  const step=async(k,fn)=>{const el=ov.querySelector(`[data-k="${k}"]`);el.classList.add('run');const n0=F.length;let note='';try{note=await fn()||''}catch(e){note='Erreur : '+e.message}
+    const mine=F.slice(n0),lv=mine.some(f=>f.lvl==='crit')?'crit':mine.some(f=>f.lvl==='warn')?'warn':'ok';el.classList.remove('run');el.classList.add(lv);el.querySelector('small').textContent=mine.length?mine.map(f=>f.t).join(' · '):note||'Aucun problème'};
+  /* étapes rapides en même temps */
+  const pA=step('pkg',async()=>{const sz=new Blob([html]).size;if(!html.trim())add('crit','Paquet vide');if(!/<html|<body|<!doctype/i.test(html))add('warn','Pas de structure HTML complète');
+    try{new TextDecoder('utf-8',{fatal:true}).decode(new TextEncoder().encode(html))}catch(e){add('warn','Encodage invalide')}const sha=await XSCAN.sha(html);
+    const ext=new Set();for(const m of html.matchAll(/(?:src|href)=["']?https?:\/\/([^/"'\s>]+)/gi))ext.add(m[1]);return`${fmtB(sz)} · ${(html.match(/<script/gi)||[]).length} scripts · ${ext.size?ext.size+' domaine(s) externe(s)':'autonome'} · ${sha.slice(0,10)}…`});
+  const pB=step('img',async()=>{const ic=await XSCAN.img(o.icon);if(o.needIcon&&!o.icon)add('warn','Pas d\'icône');if(ic&&(ic.w<96||ic.h<96))add('warn','Icône trop petite');
+    if(!name)add('warn','Sans nom');if(name.length>30)add('warn','Nom trop long');if(/[<>{}\\]/.test(name))add('crit','Caractères interdits dans le nom');
+    const nl=name.toLowerCase(),ex=(o.existing||[]).filter(x=>x&&x.id!==o.id);const same=ex.find(x=>x.name.toLowerCase().trim()===nl);if(same)add(o.dupBlock?'crit':'warn','Une application s\'appelle déjà « '+same.name+' »');
+    if(/modestos|xiara|colyne|google|android/i.test(name)&&o.context==='publish')add('warn','Nom réservé ou de marque');return`Icône ${ic?ic.w+'×'+ic.h:'par défaut'} · nom disponible`});
+  const pC=step('mal',async()=>{let done2=0;const r=await XSCAN.par(html,XSCAN.rules,(i,n)=>{done2++;const c=ov.querySelector(`.xsgrid [data-p="${i}"]`);c&&c.classList.add(n?'bad':'ok');pct.textContent=`Analyse · ${done2}/${N} parties`});
+    r.hits.forEach(([l,t])=>add(l,t));const big=html.match(/[A-Za-z0-9+/=]{200000,}/);if(big&&!/data:/.test(html.slice(Math.max(0,big.index-40),big.index)))add('warn','Gros bloc binaire caché');return`${r.n} parties analysées · aucun virus`});
+  const pD=step('perm',async()=>{XSCAN.perms.forEach(([t,re])=>{if(re.test(html))P.push(t)});if(!/name=["']?viewport/i.test(html))add('info','Pas de balise viewport');return P.length?P.join(', '):'Aucune autorisation détectée'});
+  await Promise.all([pA,pB,pC,pD]);const rest=500-(performance.now()-t0);if(rest>0)await sleep(rest);
+  score=Math.max(0,Math.min(100,score));const verdict=F.some(f=>f.lvl==='crit')?'block':F.some(f=>f.lvl==='warn')?'warn':'ok';const ms=Math.round(performance.now()-t0);
+  ov.classList.add('done',verdict);const R=ov.querySelector('.xsres');
+  R.innerHTML=`<div class="xsv"><span class="xshield">${verdict==='ok'?IC('<path d="M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/>'):verdict==='warn'?IC('<path d="M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9Z"/><path d="M12 8v4M12 16h.01"/>'):IC('<path d="M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9Z"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/>')}</span>
+    <div><b>${verdict==='ok'?'Application sûre':verdict==='warn'?'À vérifier':'Bloquée'}</b><small>Score ${score}/100 · ${N} parties · ${(ms/1000).toFixed(1)} s</small></div></div>
+    <div class="xsbtns">${verdict==='block'?'<button class="btn sec" data-x="no">Fermer</button>':`<button class="btn sec" data-x="no">Annuler</button><button class="btn" data-x="yes">${o.context==='install'?'Installer':'Publier'}${verdict==='warn'?' quand même':''}</button>`}</div>`;
+  pct.textContent=verdict==='block'?'Menace détectée':'Analyse terminée en '+(ms/1000).toFixed(1)+' s';if(navigator.vibrate)navigator.vibrate(verdict==='block'?[60,60,60]:[15,40,15]);
+  R.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;ov.classList.add('out');setTimeout(()=>ov.remove(),300);done({ok:b.dataset.x==='yes',verdict,score,findings:F,perms:P})}});
+
+/* =====================================================================
+   Xstore › Espace développeur : comment créer une app pour modestOS 11
+   ===================================================================== */
+const XDEV={};
+const XDEV_API={camera:["navigator.mediaDevices.getUserMedia({video:true})","const flux = await navigator.mediaDevices.getUserMedia({video:true});\ndocument.querySelector('video').srcObject = flux;"],
+  micro:["navigator.mediaDevices.getUserMedia({audio:true})","const flux = await navigator.mediaDevices.getUserMedia({audio:true});\nconst rec = new MediaRecorder(flux); rec.start();"],
+  gallery:["modestOS.gallery.list() · modestOS.gallery.get(id)","const photos = await modestOS.gallery.list();\nconst blob = await modestOS.gallery.get(photos[0].id);\nimg.src = URL.createObjectURL(blob);"],
+  photos:["modestOS.savePhoto(blob, nom)","canvas.toBlob(b => modestOS.savePhoto(b, 'dessin.png'));"],
+  files:["modestOS.files.list() · get(id) · create({name, text|blob})","await modestOS.files.create({name:'liste.txt', text:'Pain\\nLait'});\nconst fichiers = await modestOS.files.list();"],
+  wallpaper:["modestOS.setWallpaper(image)","await modestOS.setWallpaper(canvas.toDataURL('image/jpeg'));"],
+  install:["modestOS.installApp({name, html, icon, perms})","await modestOS.installApp({name:'Mini', html:'<h1>Salut</h1>', perms:[]});"],
+  location:["navigator.geolocation.getCurrentPosition()","navigator.geolocation.getCurrentPosition(p =>\n  console.log(p.coords.latitude, p.coords.longitude));"],
+  notif:["modestOS.notify(titre, texte)","modestOS.notify('Minuteur', 'Les pâtes sont prêtes !');"],
+  net:["fetch(url)","const r = await fetch('https://api.example.com/data');\nconst data = await r.json();"],
+  clipboard:["navigator.clipboard.writeText(texte)","await navigator.clipboard.writeText('Copié depuis mon app');"],
+  xsharing:["modestOS.share(blob, nom)","modestOS.share(new Blob(['Bonjour']), 'mot.txt');"],
+  vibrate:["navigator.vibrate(ms) · modestOS.vibrate(ms)","navigator.vibrate([30, 60, 30]);"],
+  settings:["modestOS.setTheme('dark' | 'light')","await modestOS.setTheme('dark');"],
+  profile:["modestOS.profile.get()","const moi = await modestOS.profile.get();\ntitre.textContent = 'Bonjour ' + moi.first;"],
+  notes:["modestOS.notes.list() · modestOS.notes.add(titre, texte)","await modestOS.notes.add('Courses', 'Pain, lait, œufs');"],
+  calendar:["modestOS.calendar.list() · add({title, date, time})","await modestOS.calendar.add({title:'Anniversaire', date:'2026-12-24', time:'19:00'});"],
+  alarms:["modestOS.alarms.list() · modestOS.alarms.add(h, m, nom)","await modestOS.alarms.add(7, 30, 'Réveil');"],
+  shared:["modestOS.shared.get(clé) · set(clé, valeur) · keys()","await modestOS.shared.set('score', 120);\nconst s = await modestOS.shared.get('score');"],
+  device:["modestOS.device.info()","const i = await modestOS.device.info();\nconsole.log(i.name, i.battery && i.battery.level);"]};
+const XDEV_SAMPLE=`<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ma première app</title>
+  <style>
+    body{margin:0;font-family:system-ui;background:#0b0d12;color:#fff;padding:24px}
+    button{padding:14px 20px;border:0;border-radius:14px;background:#0A59F7;color:#fff;font-size:16px;margin:6px 0;width:100%}
+  </style>
+</head>
+<body>
+  <h1 id="t">Bonjour</h1>
+  <button id="n">Créer une note</button>
+  <button id="v">Vibrer</button>
+  \x3cscript>
+    // L'app ne peut utiliser que les autorisations choisies à la publication
+    if (modestOS.hasPermission('profile'))
+      modestOS.profile.get().then(p => t.textContent = 'Bonjour ' + p.first);
+
+    n.onclick = async () => {
+      try { await modestOS.notes.add('Depuis mon app', 'Ça marche !'); }
+      catch (e) { alert(e.message); } // autorisation refusée
+    };
+    v.onclick = () => navigator.vibrate(40);
+  <\/script>
+</body>
+</html>`;
+XDEV.open=()=>{if(document.querySelector('#xdev'))return;const cats=window.XPCAT||[];const P=window.XPERMS||[];
+  const code=(c,i)=>`<div class="xdcode"><pre>${esc(c)}</pre><button data-cp="${i}">Copier</button></div>`;const CODES=[];const C=c=>{CODES.push(c);return code(c,CODES.length-1)};
+  const o=h(`<div id="xdev"><div class="xdw"><div class="xdhd"><button class="xdx">${IC('<path d="M15 18l-6-6 6-6"/>')}</button><div><b>Espace développeur</b><small>Créer des applications pour modestOS 11</small></div></div>
+  <nav class="xdnav">${[['d1','Bases'],['d2','Autorisations'],['d3','API'],['d4','Exemple'],['d5','Publier']].map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('')}</nav>
+  <div class="xdbody">
+  <section id="d1"><h2>Une app = une page HTML</h2><p>Une application modestOS est un seul fichier <b>.html</b> (HTML, CSS et JavaScript dedans). Elle tourne <b>isolée</b> : elle ne peut pas lire les données de modestOS ni des autres apps, sauf avec les <b>autorisations</b> que vous choisissez à la publication et que l'utilisateur accepte à l'installation.</p>
+    <ul class="xdl"><li><b>localStorage</b> marche : chaque app a son propre stockage.</li><li>L'objet <code>window.modestOS</code> est ajouté automatiquement dans votre page.</li><li>Sans l'autorisation <b>Internet</b>, l'app ne peut pas se connecter à un serveur (ni charger de bibliothèque en ligne).</li><li>Ajoutez la balise viewport pour un bon affichage sur téléphone.</li></ul>
+    ${C('<meta name="viewport" content="width=device-width,initial-scale=1">')}
+    <p>Le plus simple : créez et testez votre app dans <b>XCode</b>, puis compilez-la en <b>.xpa</b> ou publiez-la ici.</p>${typeof RUN!=='undefined'&&RUN.code?'<button class="btn xdbtn" data-xc="1">Ouvrir XCode</button>':''}</section>
+  <section id="d2"><h2>Les autorisations</h2><p>Cochez seulement ce dont votre app a besoin. À l'installation, l'utilisateur voit une fenêtre par autorisation et peut refuser. Il peut aussi les retirer plus tard dans Paramètres › Applications.</p>
+    ${cats.map(([ck,cn,cc,ks])=>`<div class="xdcat" style="--pc:${cc}"><h3><i></i>${cn}</h3>${ks.map(k=>{const x=P.find(z=>z[0]===k)||[k,k,''];const a=XDEV_API[k]||['',''];return`<div class="xdp"><div class="xdph"><b>${x[1]}</b><code>${k}</code></div><small>${x[2]}</small><div class="xdsig">${esc(a[0])}</div></div>`}).join('')}</div>`).join('')}</section>
+  <section id="d3"><h2>API modestOS</h2><p>Toutes les fonctions renvoient une <b>promesse</b>. Si l'autorisation n'a pas été déclarée ou a été refusée, la promesse échoue avec un message clair.</p>
+    ${C("modestOS.perms                 // autorisations accordées\nmodestOS.hasPermission('notes') // true / false\nawait modestOS.requestPermission('notes') // redemande à l'utilisateur")}
+    ${cats.map(([ck,cn,cc,ks])=>`<h3 class="xdh3" style="--pc:${cc}">${cn}</h3>${ks.map(k=>{const a=XDEV_API[k];const x=P.find(z=>z[0]===k)||[k,k];return a?`<div class="xdapi"><b>${x[1]}</b> <code>${k}</code>${C(a[1])}</div>`:''}).join('')}`).join('')}
+    ${C("try {\n  await modestOS.notes.add('Titre', 'Texte');\n} catch (e) {\n  console.log(e.message); // « Autorisation refusée : notes »\n}")}</section>
+  <section id="d4"><h2>Exemple complet</h2><p>Autorisations à cocher : <b>Profil</b>, <b>Notes</b>, <b>Vibreur</b>.</p>${C(XDEV_SAMPLE)}${typeof RUN!=='undefined'&&RUN.code?'<button class="btn xdbtn" data-ex="1">Ouvrir cet exemple dans XCode</button>':''}</section>
+  <section id="d5"><h2>Publier sur le Xstore</h2><ol class="xdl"><li>Créez un compte développeur (onglet Publier).</li><li>Remplissez la fiche : icône, nom, catégorie, description, fichier HTML, captures.</li><li>Choisissez les <b>autorisations</b> (rangées par catégories).</li><li>L'analyse découpe votre code en 15 à 25 parties et le vérifie en quelques secondes.</li><li>Votre demande part à l'<b>ADMIN</b>, qui teste l'app puis l'accepte ou la refuse (avec la raison).</li><li>Acceptée : elle apparaît chez tous les modestOS 11.</li><li><b>Mise à jour</b> : Mes apps › votre app › Mise à jour, avec un numéro de version plus grand. Vous seul pouvez mettre à jour vos apps.</li></ol>
+    <p class="xdwarn">Interdit : code caché, minage de cryptomonnaie, vol de mots de passe ou de saisies, faux écrans de connexion. Ces apps sont bloquées par l'analyse et peuvent être bannies.</p></section>
+  </div></div></div>`);
+  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));const close=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),300)};
+  o.onclick=async e=>{const t=e.target;if(t.closest('.xdx'))return close();const g=t.closest('[data-go]');if(g){o.querySelector('#'+g.dataset.go).scrollIntoView({behavior:'smooth',block:'start'});return}
+    const cp=t.closest('[data-cp]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(CODES[+cp.dataset.cp]).then(()=>{cp.textContent='Copié ✓';setTimeout(()=>cp.textContent='Copier',1200)});return}
+    if(t.closest('[data-xc]')){close();OS.open('code');return}
+    if(t.closest('[data-ex]')){close();await XC.load();const p={id:'p'+Date.now().toString(36),name:'Ma première app',files:{'index.html':XDEV_SAMPLE},main:'index.html',ver:'1.0',mod:Date.now(),perms:['profile','notes','vibrate']};XC.list.unshift(p);await XC.save();OS.open('code');notch('Exemple ajouté dans XCode','ok',1600)}}};
+window.XDEV=XDEV;
 
 /* =====================================================================
    Xstore réseau : comptes développeur, file de validation ADMIN,
@@ -1713,17 +2181,33 @@ XN2.url=()=>'https://ntfy.sh/'+XN2.topic();
 S.store=Object.assign({acc:null,devs:[],subs:[],queue:[],net:[],decided:{},netT:0,catT:0},S.store||{});['devs','subs','queue','net'].forEach(k=>S.store[k]=S.store[k]||[]);S.store.decided=S.store.decided||{};
 async function pbk(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const ADMIN_H='cec1cc4035c050743fd35b04f127cf8e0f127123da1c32142d3210e2311f8f1e';
-XN2.post=async obj=>{const r=await fetch(XN2.url(),{method:'POST',body:JSON.stringify(obj)});if(!r.ok)throw new Error(r.status===429?'Trop d\'envois, réessayez dans une minute':'Réseau Xstore indisponible ('+r.status+')');return r.json().catch(()=>({}))};
+/* gros fichiers (plus de 12 Mo) : découpés en parties de 12 Mo, chacune envoyée comme pièce jointe ; le message ne garde que les liens */
+XN2.PART=12*1024*1024;
+XN2.putPart=async(blob,name,meta)=>{const qs='filename='+encodeURIComponent(name)+'&message='+encodeURIComponent(JSON.stringify(meta));
+  let tries=0;for(;;){try{const r=(typeof OS!=='undefined'&&OS.netPost)?await OS.netPost(XN2.topic(),blob,qs,'PUT'):await fetch(XN2.url()+'?'+qs,{method:'PUT',body:blob}).then(x=>{if(!x.ok)throw new Error('Réseau '+x.status);return x.json()});
+      if(!r||!r.attachment||!r.attachment.url)throw new Error('Pièce jointe refusée par le réseau');return r.attachment.url}catch(e){if(++tries>3)throw e;await sleep(2500*tries)}}};
+XN2.split=async(obj,onp)=>{if(!obj||typeof obj.html!=='string')return obj;const blob=new Blob([obj.html],{type:'text/plain'});if(blob.size<=XN2.PART)return obj;
+  const n=Math.ceil(blob.size/XN2.PART),pid=uid(),urls=[];for(let i=0;i<n;i++){urls.push(await XN2.putPart(blob.slice(i*XN2.PART,(i+1)*XN2.PART),'part'+(i+1)+'.bin',{t:'part',pid,i,n}));onp&&onp((i+1)/n);try{window.islandProg&&islandProg('Envoi · partie '+(i+1)+'/'+n,(i+1)/n)}catch(e){}}
+  const o=Object.assign({},obj);delete o.html;o.hparts=urls;o.hsize=blob.size;return o};
+XN2.join=async d=>{if(!d||!Array.isArray(d.hparts)||typeof d.html==='string')return d;try{const parts=[];for(const u of d.hparts){const r=await fetch(u);if(!r.ok)throw new Error('Partie expirée');parts.push(await r.arrayBuffer())}d.html=await new Blob(parts).text()}catch(e){d._missing=true}return d};
+XN2.post=async obj=>{if(obj&&typeof obj.html==='string'&&obj.html.length>XN2.PART/4)obj=await XN2.split(obj);
+  if(typeof OS!=='undefined'&&OS.netPost)return OS.netPost(XN2.topic(),JSON.stringify(obj));const r=await fetch(XN2.url(),{method:'POST',body:JSON.stringify(obj)});if(!r.ok)throw new Error(r.status===429?'Trop d\'envois, réessayez dans une minute':'Réseau Xstore indisponible ('+r.status+')');return r.json().catch(()=>({}))};
 /* lecture de la file (12 h) */
-XN2.poll=async()=>{const r=await fetch(XN2.url()+'/json?poll=1&since=12h',{cache:'no-store'});if(!r.ok)throw new Error('Réseau Xstore indisponible');const t=await r.text();const out=[];
+XN2.poll=async()=>{const lk='m11_xnl_'+XN2.topic();let since='12h';try{const l=JSON.parse(localStorage.getItem(lk)||'null');if(l&&Date.now()-l.t<11*36e5)since=l.id}catch(e){}
+  const r=await fetch(XN2.url()+'/json?poll=1&since='+encodeURIComponent(since),{cache:'no-store'});if(r.status===429)throw new Error('Réseau occupé, réessayez dans un instant');if(!r.ok)throw new Error('Réseau Xstore indisponible');const t=await r.text();const out=[];
   for(const line of t.split('\n')){if(!line.trim())continue;let m;try{m=JSON.parse(line)}catch(e){continue}if(m.event!=='message')continue;let d=null;
-    if(m.attachment&&m.attachment.url){try{const a=await fetch(m.attachment.url);if(a.ok)d=JSON.parse(await a.text())}catch(e){}}else{try{d=JSON.parse(m.message)}catch(e){}}
-    if(d&&d.t)out.push(Object.assign(d,{_t:m.time*1000}))}return out};
+    try{d=JSON.parse(m.message)}catch(e){}if(d&&m.attachment)d._att=m.attachment;
+    if(!d&&m.attachment&&m.attachment.url&&/attachment\.txt|\.json$/i.test(m.attachment.name||'attachment.txt')){try{const a=await fetch(m.attachment.url);if(a.ok)d=JSON.parse(await a.text())}catch(e){}}
+    if(d&&d.t==='part')d=null;if(d&&d.hparts&&(d.t==='pkg'||(d.t==='sub'&&S.store.acc&&S.store.acc.admin)))d=await XN2.join(d);
+    if(d&&d.t)out.push(Object.assign(d,{_t:m.time*1000}));XN2._lastId=m.id}if(XN2._lastId)try{localStorage.setItem(lk,JSON.stringify({id:XN2._lastId,t:Date.now()}))}catch(e){}return out};
 /* traitement des messages reçus */
 XN2.sync=async(quiet)=>{if(S.ui.air||!navigator.onLine)return;if(XN2._busy)return XN2._busy;XN2._busy=XN2._sync(quiet).finally(()=>{XN2._busy=null});return XN2._busy};
 XN2._sync=async(quiet)=>{let L;try{L=await XN2.poll()}catch(e){if(!quiet)notch(e.message,'err',2000);return}const st=S.store;let ch=false;
   for(const d of L){
     if(d.t==='dev'&&d.pseudo&&!st.devs.some(x=>x.pseudo.toLowerCase()===d.pseudo.toLowerCase())){st.devs.push({pseudo:d.pseudo,salt:d.salt,h:d.h,ts:d.ts});ch=true}
+    if(d.t==='vid'&&d.v&&d.v.id){XV.got(d.v,d._att);ch=true}
+    if(d.t==='cat'&&Array.isArray(d.vids)){XV.merge(d.vids);ch=true}
+    if(d.t==='vdel'&&d.id){st.vids=(st.vids||[]).filter(v=>v.id!==d.id);ch=true}
     if(d.t==='cat'&&Array.isArray(d.apps)&&(d._t>(st.catT||0))){st.catT=d._t;st.net=d.apps.map(a=>Object.assign({},a,{src:'net'}));if(d.bans)st.bans=d.bans;(d.devs||[]).forEach(v=>{if(!st.devs.some(x=>x.pseudo.toLowerCase()===v.pseudo.toLowerCase()))st.devs.push(v)});ch=true}
     if(d.t==='pkg'&&d.id&&d.html){try{const k='net_'+d.id+'@'+d.ver;const have=await DB.get('kv',k);if(!have)await DB.put('kv',{id:k,v:d.html})}catch(e){}}
     if(d.t==='sub'&&st.acc&&st.acc.admin&&d.app&&!st.decided[d.app.id+'@'+d.app.ver]&&!st.queue.some(q=>q.id===d.app.id&&q.ver===d.app.ver)){try{await DB.put('kv',{id:'q_'+d.app.id+'@'+d.app.ver,v:d.html})}catch(e){}st.queue.unshift(Object.assign({},d.app,{by:d.by,shots:d.shots||[],sent:d._t,scan:d.scan||null}));ch=true;if(!quiet)notch('Nouvelle demande : '+d.app.name,'info',2200)}
@@ -1748,8 +2232,11 @@ XN2.login=async(pseudo,pw)=>{pseudo=pseudo.trim();if(pseudo.toUpperCase()==='ADM
 XN2.logout=()=>{S.store.acc=null;save()};
 /* ---------- envoi d'une demande de publication ---------- */
 XN2.submit=async(app,html,shots,scan)=>{const acc=XN2.cur();if(!acc)throw new Error('Connectez-vous d\'abord');const meta=Object.assign({},app,{dev:acc.pseudo});
-  await DB.put('kv',{id:'sub_'+app.id+'@'+app.ver,v:html});await XN2.post({t:'sub',by:acc.pseudo,app:meta,html,shots:shots||[],scan});
-  S.store.subs=S.store.subs.filter(s=>!(s.id===app.id&&s.ver===app.ver));S.store.subs.unshift({id:app.id,ver:app.ver,name:app.name,icon:app.icon,by:acc.pseudo,st:'pending',sentAt:Date.now(),meta,shots});save()};
+  await DB.put('kv',{id:'sub_'+app.id+'@'+app.ver,v:html});
+  /* la demande est enregistrée tout de suite ; l'envoi continue en arrière-plan si le réseau est lent */
+  S.store.subs=S.store.subs.filter(s=>!(s.id===app.id&&s.ver===app.ver));S.store.subs.unshift({id:app.id,ver:app.ver,name:app.name,icon:app.icon,by:acc.pseudo,st:'pending',sentAt:Date.now(),meta,shots});save();
+  const p=XN2.post({t:'sub',by:acc.pseudo,app:meta,html,shots:shots||[],scan}).then(()=>'ok',e=>{try{addNotif({id:uid(),icon:'info',title:'Xstore · '+app.name,text:'Envoi en attente : nouvel essai automatique'})}catch(_){}return'later'});
+  const r=await Promise.race([p,sleep(9000).then(()=>'slow')]);return r};
 /* ---------- décision de l'ADMIN ---------- */
 XN2.decide=async(q,ok,reason)=>{const html=(await DB.get('kv','q_'+q.id+'@'+q.ver).catch(()=>null)||{}).v;const key=q.id+'@'+q.ver;
   if(ok){if(!html)throw new Error('Fichier de l\'application introuvable');const meta=Object.assign({},q,{updated:Date.now()});delete meta.scan;delete meta.sent;
@@ -1841,6 +2328,42 @@ XN2.remove=async(a,ban,reason)=>{const acc=XN2.cur();if(!acc||!acc.admin)throw n
 XN2.unban=async id=>{if(XN2.fb()){await RELAY.del('xstore/bans/'+FBK(id));await XN2._sync(true);return}delete S.store.bans[FBK(id)];await _post0({t:'cat',apps:S.store.adminCat||[],devs:S.store.devs,bans:S.store.bans});save()};
 /* passage au serveur : synchronisation en direct pour l'ADMIN */
 setInterval(()=>{if(XN2.fb()&&!document.hidden)XN2.sync(true)},120e3);
+
+/* =====================================================================
+   Vidéos XIARA : publiées par l'ADMIN, visibles par tous dans le Xstore
+   (GitHub si configuré = permanent ; sinon réseau modestOS, renvoyées
+   automatiquement par l'appareil de l'ADMIN quand le lien expire)
+   ===================================================================== */
+S.store.vids=S.store.vids||[];
+const XV={};
+XV.merge=list=>{const st=S.store;list.forEach(v=>{if(!v||!v.id)return;const i=st.vids.findIndex(x=>x.id===v.id);if(i<0)st.vids.unshift(v);else{const o=st.vids[i];st.vids[i]=Object.assign({},o,v,{thumb:v.thumb&&v.thumb.length>(o.thumb||'').length?v.thumb:o.thumb,url:(v.exp||0)>=(o.exp||0)?v.url:o.url,exp:Math.max(v.exp||0,o.exp||0)})}});st.vids.sort((a,b)=>(b.t||0)-(a.t||0))};
+XV.got=(v,att)=>{const x=Object.assign({},v);if(att&&att.url){x.url=att.url;x.exp=(att.expires||0)*1000}XV.merge([x])};
+XV.thumb=(file,w=320)=>new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const u=URL.createObjectURL(file);v.src=u;let done=false;
+  const fin=r=>{if(done)return;done=true;URL.revokeObjectURL(u);res(r)};const dur=()=>isFinite(v.duration)?v.duration:0;
+  const grab=()=>{try{const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*(v.videoHeight||9)/(v.videoWidth||16));c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+      const s=document.createElement('canvas');s.width=72;s.height=Math.round(72*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height);fin({img:c.toDataURL('image/jpeg',.7),small:s.toDataURL('image/jpeg',.45),dur:dur()})}catch(e){fin({img:'',small:'',dur:dur()})}};
+  v.onloadeddata=()=>{const d=dur();if(d>1.2){v.currentTime=Math.min(1,d/3)}else setTimeout(grab,60)};v.onseeked=grab;v.onerror=()=>fin({img:'',small:'',dur:0});setTimeout(()=>fin({img:'',small:'',dur:dur()}),8000)});
+XV.upload=async(id,file)=>{const ext=(file.name.match(/\.\w+$/)||['.mp4'])[0].toLowerCase();
+  if(GH.canPub()&&file.size<=40e6){const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(file)});await GH.put('videos/'+id+ext,b64,'Vidéo XIARA');const g=S.store.gh;return{url:`https://raw.githubusercontent.com/${g.owner}/${g.repo}/${g.branch||'main'}/videos/${id}${ext}`,exp:0}}
+  if(file.size>15e6)throw new Error('15 Mo maximum sans GitHub (configurez GitHub dans le Xstore pour des vidéos plus longues et permanentes)');return null};
+XV.publish=async(file,title,desc,onp)=>{const acc=XN2.cur();if(!acc||!acc.admin)throw new Error('Réservé à l\'ADMIN');if(!/^video\//.test(file.type))throw new Error('Choisissez une vidéo');
+  const id='v'+Date.now().toString(36);onp&&onp(.05);const big=await XV.thumb(file,320);const sm={img:big.small};onp&&onp(.15);
+  const v={id,title:String(title||'Vidéo').slice(0,80),desc:String(desc||'').slice(0,300),by:'XIARA',t:Date.now(),dur:Math.round(big.dur),size:file.size,mime:file.type,thumb:sm.img.length<2200?sm.img:''};
+  await DB.put('kv',{id:'vid_'+id,v:file}).catch(()=>{});
+  const gh=await XV.upload(id,file);onp&&onp(.7);
+  if(gh){Object.assign(v,gh);await XN2.post({t:'vid',v})}
+  else{const r=await OS.netPost(XN2.topic(),file,'filename='+encodeURIComponent(id+'.mp4')+'&message='+encodeURIComponent(JSON.stringify({t:'vid',v})),'PUT');if(r&&r.attachment){v.url=r.attachment.url;v.exp=(r.attachment.expires||0)*1000}}
+  v.thumb=big.img;XV.merge([v]);onp&&onp(.9);await XV.cat();onp&&onp(1);save();return v};
+/* le catalogue de l'ADMIN contient aussi les vidéos (avec la grande miniature) */
+XV.cat=async()=>{const acc=XN2.cur();if(!acc||!acc.admin)return;const apps=S.store.adminCat||(S.store.net||[]).map(x=>{const c=Object.assign({},x);delete c.src;return c});await XN2.post({t:'cat',apps,devs:S.store.devs,bans:S.store.bans,vids:S.store.vids.map(v=>Object.assign({},v))});S.store.adminCatT=Date.now()};
+XV.remove=async id=>{S.store.vids=S.store.vids.filter(v=>v.id!==id);await DB.del('kv','vid_'+id).catch(()=>{});await XN2.post({t:'vdel',id});await XV.cat();save()};
+/* l'appareil de l'ADMIN renvoie les vidéos dont le lien va expirer */
+XV.refresh=async()=>{const acc=XN2.cur();if(!acc||!acc.admin||typeof OS==='undefined'||!OS.netPost)return;let n=0;
+  for(const v of S.store.vids){if(!v.exp||v.exp-Date.now()>30*60e3)continue;const r=await DB.get('kv','vid_'+v.id).catch(()=>null);if(!r||!r.v)continue;
+    try{const sm=Object.assign({},v);delete sm.url;delete sm.exp;sm.thumb=(v.thumb||'').length<2200?v.thumb:'';const res=await OS.netPost(XN2.topic(),r.v,'filename='+encodeURIComponent(v.id+'.mp4')+'&message='+encodeURIComponent(JSON.stringify({t:'vid',v:sm})),'PUT');if(res&&res.attachment){v.url=res.attachment.url;v.exp=res.attachment.expires*1000;n++}}catch(e){}}
+  if(n){await XV.cat();save()}};
+setInterval(()=>{if(!document.hidden)XV.refresh()},10*60e3);setTimeout(()=>XV.refresh(),20000);
+window.XV=XV;
 
 const _root=$('#app');const _api=RUN.xstore(_root);
 addEventListener('popstate',()=>{});addEventListener('hashchange',()=>{const m=location.hash.match(/^#app-([\w\-]+)/);if(m)location.reload()});addEventListener('keydown',e=>{if(e.key==='Escape')_api.back()});
