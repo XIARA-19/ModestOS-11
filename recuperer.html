@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Récupérer mon compte modestOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#111418;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:480px;padding:48px 22px 30px;display:flex;flex-direction:column;min-height:100vh}
+h1{font-size:27px;margin:4px 0 6px}.sub{color:#5b6470;line-height:1.45;margin:0 0 18px;font-size:15px}
+.card{border:1.5px solid #e6eaec;border-radius:22px;padding:18px;margin-bottom:14px}
+.who{display:flex;gap:14px;align-items:center}.av{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#14c8b4);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.who b{font-size:19px;display:block}.who small{color:#5b6470}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0f2f3;font-size:14.5px}.row:last-child{border:0}.row span{color:#5b6470}.row b{text-align:right;word-break:break-word}
+.apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.apps i{font-style:normal;font-size:12.5px;background:#eefaf8;color:#0b7f74;padding:4px 9px;border-radius:9px;font-weight:600}
+.grow{flex:1}
+button{width:100%;height:56px;border:0;border-radius:28px;background:linear-gradient(135deg,#0d9488,#14c8b4);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(20,200,180,.3)}
+button:disabled{opacity:.5}.note{color:#5b6470;font-size:12.5px;line-height:1.45;text-align:center;margin-top:12px}.warn{background:#fff7e6;color:#8a5a00;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45;margin-bottom:14px}
+.ok{color:#0b7f74;font-weight:700;text-align:center;margin-top:12px;min-height:20px}
+</style></head><body><main>
+<h1>Récupérer mon compte</h1><p class="sub">Voici le compte modestOS enregistré sur cet appareil. Télécharge-le, puis sur le nouveau modestOS : <b>Se connecter › Compte perdu ? › Importer le fichier JSON</b>.</p>
+<div id="acc"></div>
+<div class="warn">Ce fichier contient tout ton compte (mot de passe protégé, applications, photos, musiques). Ne l'envoie à personne.</div>
+<div class="grow"></div><button id="go">Récupérer le compte</button><div class="ok" id="st"></div><p class="note">Le fichier reste sur ton appareil : rien n'est envoyé sur Internet.</p>
+</main><script>
+(()=>{const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null,key='modestos11';for(const k of ['modestos11','nexaos11']){try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.profile){S=v;key=k;break}}catch(e){}}
+const A=document.getElementById('acc');
+if(!S){A.innerHTML='<div class="card">Aucun compte modestOS trouvé sur cet appareil, dans ce navigateur. Ouvre cette page dans le même navigateur que ton ancien modestOS.</div>';document.getElementById('go').disabled=true;return}
+const p=S.profile||{},ph=p.photo&&String(p.photo).startsWith('data:image')?'<img src="'+p.photo+'" alt="">':E((p.first||'?')[0]);
+const apps=(S.uapps||[]).map(a=>a.name||a.id).filter(Boolean);
+A.innerHTML=`<div class="card"><div class="who"><div class="av">${ph}</div><div><b>${E((p.first||'')+' '+(p.last||''))}</b><small>${E(p.mid||'')}</small></div></div></div>
+<div class="card"><div class="row"><span>Prénom</span><b>${E(p.first||'—')}</b></div><div class="row"><span>Nom</span><b>${E(p.last||'—')}</b></div><div class="row"><span>Mot de passe</span><b>${p.pw?'Protégé ••••••••':'Aucun'}</b></div>
+<div class="row"><span>Xmail</span><b>${E(S.xmail&&S.xmail.ok?S.xmail.addr:'—')}</b></div><div class="row"><span>Compte Xstore</span><b>${E(S.store&&S.store.acc&&S.store.acc.pseudo||'—')}</b></div><div class="row"><span>Numéro Xiara</span><b>${E(S.tel&&S.tel.num||'—')}</b></div>
+<div class="row"><span>Notes</span><b>${(S.notes||[]).length}</b></div><div class="row"><span>Applications</span><b>${apps.length}</b></div>${apps.length?'<div class="apps">'+apps.slice(0,40).map(a=>'<i>'+E(a)+'</i>').join('')+'</div>':''}</div>`;
+const ser=async v=>{if(v instanceof Blob){const b=new Uint8Array(await v.arrayBuffer());let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return{__b:v.type||'',d:btoa(s),n:v.name||undefined}}
+  if(v instanceof ArrayBuffer)return{__ab:1,d:(await ser(new Blob([v]))).d};if(ArrayBuffer.isView(v))return{__ta:v.constructor.name,d:(await ser(new Blob([v.buffer]))).d};if(v instanceof Date)return{__dt:v.getTime()};
+  if(Array.isArray(v)){const o=[];for(const x of v)o.push(await ser(x));return o}if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v))o[k]=await ser(v[k]);return o}return v};
+const des=v=>{if(Array.isArray(v))return v.map(des);if(v&&typeof v==='object'){const u8=d=>Uint8Array.from(atob(d),c=>c.charCodeAt(0));
+    if('__b' in v&&'d' in v){const b=new Blob([u8(v.d)],{type:v.__b});return v.n?new File([b],v.n,{type:v.__b}):b}if(v.__ab)return u8(v.d).buffer;if(v.__ta){const C=self[v.__ta]||Uint8Array;return new C(u8(v.d).buffer)}if('__dt' in v)return new Date(v.__dt);
+    const o={};for(const k of Object.keys(v))o[k]=des(v[k]);return o}return v};
+const accountExport=async()=>{const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);ls[k]=localStorage.getItem(k)}const idb=[];
+  let names=[];try{names=(await indexedDB.databases()).map(d=>d.name).filter(Boolean)}catch(e){names=['modestos11','modest_fs']}
+  for(const n of names){try{const db=await new Promise((r,j)=>{const q=indexedDB.open(n);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});const st=[];
+      for(const sn of db.objectStoreNames){const tx=db.transaction(sn,'readonly'),os=tx.objectStore(sn);const recs=await new Promise(r=>{const a=[];const c=os.openCursor();c.onsuccess=()=>{const x=c.result;if(x){a.push([x.key,x.value]);x.continue()}else r(a)};c.onerror=()=>r(a)});
+        const out=[];for(const [k,v] of recs)out.push([await ser(k),await ser(v)]);st.push({name:sn,keyPath:os.keyPath,ai:os.autoIncrement,recs:out})}
+      idb.push({name:n,version:db.version,stores:st});db.close()}catch(e){}}
+  return{type:'modestos-account',v:1,t:Date.now(),from:location.origin+location.pathname,ls,idb}};
+
+document.getElementById('go').onclick=async e=>{const b=e.target,st=document.getElementById('st');b.disabled=true;b.textContent='Préparation…';
+  try{const j=await accountExport();j.key=key;const blob=new Blob([JSON.stringify(j)],{type:'application/json'});const n='compte-modestOS-'+String(p.first||'moi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'')+'.json';
+    const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+    st.textContent='✓ '+n+' téléchargé ('+(blob.size/1048576).toFixed(1)+' Mo)';b.textContent='Télécharger à nouveau'}catch(x){st.textContent='Erreur : '+(x.message||x)}b.disabled=false}})();
+</script></body></html>
